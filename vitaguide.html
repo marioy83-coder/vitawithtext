@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitaGuide — Plain-language health guides</title>
+<meta name="description" content="Digital health guides written in plain language and reviewed by clinicians. Instant PDF & EPUB download.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315213A'/%3E%3Cpolyline points='8 32 20 32 26 16 34 48 40 24 44 32 56 32' fill='none' stroke='%23E0432D' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){try{var p=new URLSearchParams(location.search).get("theme");var d=p?p==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<meta property="og:title" content="VitaGuide — Plain-language health guides">
+<meta property="og:description" content="Digital health guides written in plain language and reviewed by clinicians. Instant PDF & EPUB download.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VitaGuide">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="nb" href="?lang=nb">
+<link rel="alternate" hreflang="x-default" href="?lang=en">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light;
+  --paper:#FAF9F6;        /* page */
+  --ink:#15213A;          /* venous ink */
+  --ink-soft:#4B5872;     /* muted text */
+  --pulse:#E0432D;        /* arterial red */
+  --pulse-deep:#BE3220;
+  --pulse-press:#A62B1C;
+  --pulse-text:#C4361F;
+  --plasma:#F1EDE4;       /* warm tint */
+  --gauze:#E5EBF3;        /* cool tint */
+  --marker:#F6C64B;       /* highlighter */
+  --line:rgba(21,33,58,.14);
+  --card:#FFFFFF;
+  --radius:18px;
+  --font-display:"Bricolage Grotesque", "Instrument Sans", sans-serif;
+  --font-body:"Instrument Sans", system-ui, sans-serif;
+  --font-mono:"Spline Sans Mono", ui-monospace, monospace;
+  --shadow-soft:0 10px 30px rgba(21,33,58,.08);
+  --shadow-lift:0 18px 44px rgba(21,33,58,.14);
+}
+
+
+/* ---------- Dark theme ---------- */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#101623;
+  --ink:#EDEAE3;
+  --ink-soft:#9AA6BB;
+  --pulse-text:#FF8A73;
+  --plasma:#161E2F;
+  --gauze:#1A2333;
+  --line:rgba(237,234,227,.15);
+  --card:#151D2D;
+  --shadow-soft:0 10px 30px rgba(0,0,0,.5);
+  --shadow-lift:0 18px 44px rgba(0,0,0,.6);
+}
+html[data-theme="dark"] .nav{background:rgba(16,22,35,.72)}
+html[data-theme="dark"] .nav.scrolled{background:rgba(16,22,35,.9)}
+html[data-theme="dark"] .mobile-menu{background:rgba(16,22,35,.97)}
+html[data-theme="dark"] body::after{opacity:.09;filter:invert(.9)}
+html[data-theme="dark"] .modal{background:rgba(4,8,16,.6)}
+html[data-theme="dark"] .overlay{background:rgba(4,8,16,.55)}
+html[data-theme="dark"] .btn-primary{box-shadow:0 8px 22px rgba(0,0,0,.5)}
+html[data-theme="dark"] .capture-form input{background:var(--card)}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--marker);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--pulse);outline-offset:3px;border-radius:6px}
+
+/* film grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)" opacity="0.7"/></svg>');
+}
+
+.skip-link{
+  position:fixed;top:-60px;left:16px;z-index:300;background:var(--ink);color:#fff;
+  padding:10px 18px;border-radius:99px;font-size:.9rem;transition:top .2s;
+}
+.skip-link:focus-visible{top:14px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--pulse-text);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--pulse);border-radius:2px}
+.section-title{
+  font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;
+  font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.08;margin:14px 0 10px;
+}
+.section-sub{color:var(--ink-soft);max-width:56ch}
+section{padding:96px 0}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:120;
+  background:rgba(250,249,246,.72);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s, background .25s;
+}
+.nav.scrolled{border-bottom-color:var(--line);background:rgba(250,249,246,.88)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--font-display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo svg{width:26px;height:26px;color:var(--pulse)}
+.logo-text{color:var(--ink);white-space:nowrap}
+.logo-vita{color:var(--pulse)}
+.nav-links{display:flex;gap:clamp(16px,2vw,30px);font-size:.95rem;font-weight:500;flex-wrap:nowrap}
+.nav-links a{position:relative;padding:4px 0;color:var(--ink-soft);transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--pulse);border-radius:2px;transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.cart-btn{
+  position:relative;display:flex;align-items:center;gap:8px;
+  border:1.5px solid var(--ink);border-radius:99px;padding:9px 18px;font-weight:600;font-size:.92rem;
+  transition:background .2s,color .2s;
+}
+.cart-btn:hover{background:var(--ink);color:var(--paper)}
+.cart-ic{display:none;width:18px;height:18px}
+.cart-count{
+  position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;
+  background:var(--pulse-deep);color:#fff;border-radius:99px;
+  font-family:var(--font-mono);font-size:.72rem;display:flex;align-items:center;justify-content:center;
+  transform:scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.cart-count.show{transform:scale(1)}
+.menu-btn{display:none;width:42px;height:42px;border:1.5px solid var(--ink);border-radius:12px;align-items:center;justify-content:center}
+.mobile-menu{display:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{
+  font-family:var(--font-display);font-weight:750;letter-spacing:-.028em;
+  font-size:clamp(2.7rem,5.4vw,4.4rem);line-height:1.02;margin:20px 0 22px;
+}
+.hero h1 .ecg-word{position:relative;display:inline-block;white-space:nowrap}
+.hero h1 .ecg-word svg{
+  position:absolute;left:-2%;bottom:-.30em;width:104%;height:.34em;overflow:visible;
+}
+.ecg-path{
+  fill:none;stroke:var(--pulse);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+  animation:draw 1.5s cubic-bezier(.5,0,.2,1) .5s forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+mark{
+  background:linear-gradient(104deg, transparent 2%, var(--marker) 3%, var(--marker) 96%, transparent 98%);
+  padding:.04em .14em;margin:0 -.06em;border-radius:3px;color:#15213A;
+}
+.hero-lede{color:var(--ink-soft);font-size:1.14rem;max-width:46ch;margin-bottom:32px}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;border-radius:99px;
+  padding:15px 28px;font-weight:600;font-size:1rem;transition:transform .18s, background .2s, box-shadow .2s, color .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--pulse-deep);color:#fff;box-shadow:0 8px 22px rgba(190,50,32,.35)}
+.btn-primary:hover{background:var(--pulse-press);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* fanned covers */
+.fan{position:relative;height:460px}
+.cover-card{
+  --rot:0deg;
+  position:absolute;width:min(240px,52%);aspect-ratio:3/4;
+  transform:rotate(var(--rot));
+  transition:transform .35s cubic-bezier(.34,1.4,.64,1);
+  filter:drop-shadow(0 24px 34px rgba(21,33,58,.18));
+}
+.cover-card:nth-child(1){left:0;top:9%;--rot:-9deg}
+.cover-card:nth-child(2){left:28%;top:0;z-index:2;--rot:1deg}
+.cover-card:nth-child(3){left:56%;top:11%;--rot:9.5deg}
+.cover-card:hover{transform:rotate(0deg) translateY(-10px);z-index:5}
+
+/* leaflet cover (shared with shop) */
+.cover{
+  position:relative;width:100%;height:100%;border-radius:14px;
+  padding:18px;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--cover-bg,#E5EBF3);color:#15213A;
+}
+.cover::after{ /* dog-ear fold */
+  content:"";position:absolute;top:0;right:0;width:38px;height:38px;
+  background:linear-gradient(225deg, var(--paper) 0 49%, rgba(21,33,58,.16) 49% 53%, var(--cover-fold,#cfd6e2) 53% 100%);
+  border-bottom-left-radius:12px;
+  filter:drop-shadow(-3px 3px 3px rgba(21,33,58,.10));
+}
+.cover-topic{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.cover-icon{margin:auto 0;width:52px;height:52px;color:var(--ink)}
+.cover-icon svg{width:100%;height:100%}
+.cover-title{font-family:var(--font-display);font-weight:700;font-size:1.22rem;line-height:1.14;letter-spacing:-.015em}
+.cover-imprint{margin-top:12px;padding-top:10px;border-top:1px solid rgba(21,33,58,.18);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+
+/* ---------- Trust strip ---------- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:var(--paper)}
+.strip-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+.strip-inner span{display:flex;align-items:center;gap:9px}
+.strip-inner span::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--pulse);flex:none}
+
+/* ECG divider */
+.ecg-divider{display:block;width:100%;height:44px;color:var(--pulse);opacity:.3}
+
+/* ---------- Shop ---------- */
+.shop{padding-top:70px}
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:26px;flex-wrap:wrap;margin-bottom:30px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{
+  border:1.5px solid var(--line);border-radius:99px;padding:8px 17px;font-size:.88rem;font-weight:500;
+  color:var(--ink-soft);transition:all .2s;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:24px}
+.guide{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;display:flex;flex-direction:column;gap:0;
+  transition:transform .3s, box-shadow .3s;
+}
+.guide:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift)}
+.guide .cover{aspect-ratio:16/10;height:auto;border-radius:12px}
+.guide .cover-icon{width:42px;height:42px}
+.guide .cover-title{font-size:1.06rem}
+.guide-title{font-family:var(--font-display);font-weight:700;font-size:1.28rem;letter-spacing:-.015em;line-height:1.15}
+.guide-body{padding:18px 8px 8px;display:flex;flex-direction:column;flex:1}
+.guide-blurb{color:var(--ink-soft);font-size:.94rem;margin:6px 0 14px;flex:1}
+.guide-meta{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px;margin-bottom:14px}
+.guide-foot{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
+.add-btn{
+  display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);
+  border-radius:99px;padding:10px 19px;font-weight:600;font-size:.9rem;
+  transition:background .2s, transform .18s;
+}
+.add-btn:hover{background:var(--pulse-deep)}
+.add-btn:active{transform:scale(.95)}
+.guide.hide{display:none}
+
+/* ---------- Look inside ---------- */
+.inside{background:var(--plasma)}
+.inside-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;margin-top:44px}
+.inside-points{display:flex;flex-direction:column;gap:24px}
+.point{display:flex;gap:16px}
+.point-icon{flex:none;width:44px;height:44px;border-radius:13px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pulse)}
+.point-icon svg{width:21px;height:21px}
+.point h3{font-family:var(--font-display);font-weight:650;font-size:1.08rem;letter-spacing:-.01em;margin-bottom:3px}
+.point p{color:var(--ink-soft);font-size:.94rem}
+
+.spread{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:var(--ink);border-radius:16px;padding:2px;
+  box-shadow:var(--shadow-lift);transform:rotate(1.2deg);
+}
+.pg{background:#fff;color:#15213A;padding:30px 26px;min-height:380px;display:flex;flex-direction:column}
+.pg:first-child{border-radius:14px 3px 3px 14px}
+.pg:last-child{border-radius:3px 14px 14px 3px}
+.pg-tag{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pulse-text);margin-bottom:14px}
+.pg h4{font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.015em;margin-bottom:12px;line-height:1.2}
+.pg p{font-size:.85rem;color:#4E5A73;line-height:1.65}
+.pg .textline{height:8px;border-radius:4px;background:#F1EDE4;margin:9px 0}
+.pg .textline.w80{width:80%}
+.pg .textline.w60{width:60%}
+.pg .note{
+  margin-top:auto;font-family:var(--font-body);font-style:italic;font-size:.82rem;color:var(--pulse);
+  border-left:2.5px solid var(--pulse);padding-left:12px;
+}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:.86rem;margin-top:4px}
+.check-list li{display:flex;gap:11px;align-items:start;color:#15213A}
+.check-list li::before{
+  content:"✓";flex:none;width:20px;height:20px;border-radius:6px;background:#E5EBF3;
+  color:#15213A;font-size:.7rem;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px;
+}
+.pg-num{margin-top:auto;padding-top:16px;font-family:var(--font-mono);font-size:.62rem;color:#66738C;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.08em}
+
+/* ---------- Steps ---------- */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.step{
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;background:var(--card);
+  position:relative;transition:transform .3s, box-shadow .3s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft)}
+.step-num{font-family:var(--font-mono);font-size:.76rem;color:var(--pulse-text);letter-spacing:.08em;margin-bottom:44px;display:block}
+.step h3{font-family:var(--font-display);font-weight:700;font-size:1.28rem;letter-spacing:-.015em;margin-bottom:8px}
+.step p{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- Quotes ---------- */
+.quotes{background:#15213A;color:#FAF9F6}
+.quotes .eyebrow{color:var(--marker)}
+.quotes .eyebrow::before{background:var(--marker)}
+.quotes .section-title{color:#FAF9F6}
+.quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.quote{
+  background:rgba(250,249,246,.06);border:1px solid rgba(250,249,246,.16);
+  border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;gap:18px;
+}
+.quote p{font-size:1.02rem;line-height:1.55;flex:1}
+.quote-who{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(250,249,246,.6)}
+.quote-who strong{display:block;color:var(--paper);margin-bottom:2px}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:760px;margin:44px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:box-shadow .25s}
+.faq-item[open]{box-shadow:var(--shadow-soft)}
+.faq-item summary{
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 24px;font-weight:600;font-size:1.02rem;cursor:pointer;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";font-family:var(--font-display);font-size:1.5rem;font-weight:500;color:var(--pulse);
+  transition:transform .25s;line-height:1;
+}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 24px 22px;color:var(--ink-soft);font-size:.96rem;max-width:62ch}
+
+/* ---------- Capture ---------- */
+.capture-card{
+  background:var(--gauze);border-radius:26px;padding:64px 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.capture-card .ecg-bg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:60px;color:var(--ink);opacity:.06;pointer-events:none}
+.capture-card h2{font-family:var(--font-display);font-weight:750;letter-spacing:-.02em;font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:10px;position:relative}
+.capture-card p{color:var(--ink-soft);max-width:48ch;margin:0 auto 30px;position:relative}
+.capture-form{display:flex;gap:10px;max-width:460px;margin:0 auto;position:relative}
+.capture-form input{
+  flex:1;min-width:0;border:1.5px solid var(--ink);background:var(--paper);border-radius:99px;
+  padding:14px 22px;font:inherit;font-size:.96rem;color:var(--ink);
+}
+.capture-form input::placeholder{color:var(--ink-soft)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:70px 0 36px;overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:60px}
+.foot-brand p{color:var(--ink-soft);font-size:.93rem;max-width:30ch;margin-top:12px}
+.foot-col h4{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px}
+.foot-col a{display:block;padding:5px 0;font-size:.95rem;color:var(--ink);opacity:.85;transition:opacity .2s, color .2s}
+.foot-col a:hover{opacity:1;color:var(--pulse)}
+.foot-word{
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.035em;line-height:.9;
+  font-size:clamp(4rem,13.5vw,11rem);color:var(--ink);opacity:.07;user-select:none;white-space:nowrap;
+}
+.foot-legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;margin-top:16px;font-size:.82rem;color:var(--ink-soft)}
+.foot-legal .disclaimer{max-width:64ch}
+
+/* ---------- Cart drawer ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(21,33,58,.4);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .3s;z-index:200;
+}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper);z-index:210;
+  transform:translateX(105%);transition:transform .38s cubic-bezier(.32,.72,.24,1);
+  display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(21,33,58,.2);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:var(--font-display);font-weight:700;font-size:1.3rem;letter-spacing:-.015em}
+.drawer-close{width:38px;height:38px;border:1.5px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:border-color .2s}
+.drawer-close:hover{border-color:var(--ink)}
+.drawer-items{flex:1;overflow-y:auto;padding:20px 26px;display:flex;flex-direction:column;gap:14px}
+.drawer-empty{margin:auto;text-align:center;color:var(--ink-soft);font-size:.95rem;padding:0 20px}
+.drawer-empty svg{width:44px;height:44px;margin:0 auto 14px;color:var(--line)}
+.cart-item{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
+.cart-thumb{flex:none;width:52px;height:66px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#15213A}
+.cart-thumb svg{width:24px;height:24px}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info strong{display:block;font-size:.94rem;font-weight:600;line-height:1.25}
+.cart-item-info span{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-soft)}
+.cart-remove{flex:none;font-size:.8rem;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.cart-remove:hover{color:var(--pulse-text)}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 26px 26px}
+.drawer-total{display:flex;justify-content:space-between;font-weight:600;margin-bottom:16px}
+.drawer-total .price{font-size:1.25rem}
+.drawer-foot .btn{width:100%;justify-content:center}
+.drawer-note{text-align:center;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:250;
+  background:var(--ink);color:var(--paper);border-radius:99px;padding:13px 24px;
+  font-size:.92rem;font-weight:500;display:flex;align-items:center;gap:10px;
+  box-shadow:0 14px 34px rgba(21,33,58,.3);opacity:0;transition:transform .35s cubic-bezier(.34,1.3,.64,1), opacity .3s;
+  max-width:90vw;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast svg{width:16px;height:16px;color:var(--pulse);flex:none}
+
+
+
+/* ---------- Language switcher ---------- */
+.lang-switch{position:relative}
+.lang-btn{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:600;font-size:.85rem;font-family:var(--font-mono);letter-spacing:.03em;transition:border-color .2s}
+.lang-btn:hover{border-color:var(--ink)}
+.lang-btn .chev{width:12px;height:12px;transition:transform .2s}
+.lang-switch.open .chev{transform:rotate(180deg)}
+.flag{width:21px;height:15px;border-radius:3px;overflow:hidden;display:inline-flex;flex:none;box-shadow:0 0 0 1px rgba(21,33,58,.18)}
+.flag svg{width:100%;height:100%;display:block}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);margin:0;padding:6px;list-style:none;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s, transform .2s;z-index:140}
+.lang-switch.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
+.lang-menu li{display:flex}
+.lang-opt{flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;font-size:.92rem;font-weight:500;text-align:left;transition:background .15s}
+.lang-opt:hover{background:var(--plasma)}
+.lang-opt[aria-selected="true"]{background:var(--gauze)}
+.lang-opt .check{width:15px;height:15px;margin-left:auto;color:var(--pulse);opacity:0;flex:none}
+.lang-opt[aria-selected="true"] .check{opacity:1}
+@media (max-width:520px){ .lang-btn{padding:8px 10px} .lang-btn #langCode{display:none} }
+
+/* ---------- Cover open button ---------- */
+.cover-wrap{position:relative;display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:12px}
+.cover-wrap::after{
+  content:"View details";position:absolute;right:10px;bottom:10px;z-index:2;
+  background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:.6rem;
+  letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px;
+  opacity:0;transform:translateY(4px);transition:.2s;pointer-events:none;
+}
+.cover-wrap:hover::after,.cover-wrap:focus-visible::after{opacity:1;transform:none}
+
+/* ---------- Guide detail modal ---------- */
+.modal{position:fixed;inset:0;z-index:230;display:flex;align-items:center;justify-content:center;padding:22px;pointer-events:none;visibility:hidden;background:rgba(21,33,58,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s, visibility .3s}
+.modal.open{pointer-events:auto;visibility:visible;opacity:1}
+.modal-card{
+  position:relative;background:var(--paper);border-radius:22px;max-width:900px;width:100%;
+  max-height:min(88vh,780px);overflow-y:auto;box-shadow:var(--shadow-lift);
+  opacity:0;transform:translateY(26px) scale(.97);transition:opacity .3s, transform .35s cubic-bezier(.32,.9,.3,1);
+}
+.modal.open .modal-card{opacity:1;transform:none}
+.modal-close{position:absolute;top:16px;right:16px;z-index:3;background:var(--paper)}
+.modal-grid{display:grid;grid-template-columns:280px 1fr;gap:34px;padding:34px 38px}
+.modal-cover .cover{aspect-ratio:3/4;height:auto}
+.modal-title{font-family:var(--font-display);font-weight:750;font-size:1.75rem;letter-spacing:-.02em;line-height:1.1;margin:8px 0 10px}
+.modal-desc{color:var(--ink-soft);font-size:.98rem;margin-bottom:14px}
+.review-line{
+  display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.74rem;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--ink);
+  border:1px dashed var(--line);border-radius:10px;padding:10px 13px;margin-bottom:14px;
+}
+.review-line svg{width:15px;height:15px;color:var(--pulse);flex:none}
+.crisis-note{
+  background:var(--gauze);border-left:3px solid var(--pulse);border-radius:8px;
+  padding:12px 15px;font-size:.88rem;margin-bottom:14px;
+}
+.modal-h4{font-family:var(--font-display);font-weight:700;font-size:1.02rem;letter-spacing:-.01em;margin:6px 0 8px}
+.toc{padding-left:1.35em;margin-bottom:14px;font-size:.93rem;display:flex;flex-direction:column;gap:6px}
+.toc li::marker{font-family:var(--font-mono);font-size:.78rem;color:var(--pulse-text)}
+.sources-line{font-size:.82rem;color:var(--ink-soft);font-style:italic;margin-bottom:20px}
+.modal-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.sample-btn{
+  border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:600;font-size:.88rem;
+  color:var(--ink);transition:border-color .2s, color .2s;
+}
+.sample-btn:hover{border-color:var(--pulse-text);color:var(--pulse-text)}
+.modal-meta{color:var(--ink-soft)}
+.preview{margin-bottom:20px}
+.preview-body{position:relative;max-height:250px;overflow:hidden;color:var(--ink);font-size:.96rem;line-height:1.72}
+.preview-body p{margin-bottom:12px}
+.preview-body p:last-child{margin-bottom:0}
+.preview-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent 0%,var(--paper) 92%);pointer-events:none}
+.paywall{position:relative;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--gauze);padding:26px 24px 24px;margin-top:6px}
+.paywall-lock{width:46px;height:46px;margin:0 auto 12px;border-radius:99px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pulse)}
+.paywall-lock svg{width:22px;height:22px}
+.paywall-title{font-family:var(--font-display);font-weight:700;font-size:1.22rem;letter-spacing:-.015em;margin-bottom:6px}
+.paywall-sub{color:var(--ink-soft);font-size:.92rem;max-width:44ch;margin:0 auto 18px}
+.paywall-btn{display:inline-flex}
+
+/* ---------- Bundle ---------- */
+.bundle{
+  margin-top:38px;background:#15213A;color:#FAF9F6;border-radius:22px;
+  padding:30px 34px;display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+}
+.bundle-stack{display:flex;padding-left:10px;flex:none}
+.bundle-stack span{width:27px;height:38px;border-radius:5px;border:2px solid #15213A;margin-left:-10px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.bundle-info{flex:1;min-width:230px}
+.bundle-info h3{font-family:var(--font-display);font-weight:750;font-size:1.45rem;letter-spacing:-.015em;margin-bottom:4px}
+.bundle-info p{color:rgba(250,249,246,.72);font-size:.94rem}
+.bundle-buy{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bundle-was{font-family:var(--font-mono);font-size:.95rem;text-decoration:line-through;opacity:.55}
+.bundle-buy .price{font-size:1.7rem;color:#FAF9F6}
+.save-pill{background:var(--marker);color:#15213A;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border-radius:99px;font-weight:500}
+
+/* ---------- Review board ---------- */
+.board{background:var(--plasma)}
+.board-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.reviewer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+.avatar{
+  width:56px;height:56px;border-radius:99px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin-bottom:16px;color:#15213A;
+}
+.reviewer h3{font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.reviewer .creds{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--pulse-text);margin:3px 0 10px}
+.reviewer p{color:var(--ink-soft);font-size:.92rem}
+.board-process{
+  margin-top:28px;border:1px dashed var(--line);border-radius:14px;padding:16px 20px;
+  font-family:var(--font-mono);font-size:.76rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft);
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+.board-process b{color:var(--ink);font-weight:500}
+.board-process .arrow{color:var(--pulse)}
+
+@media (max-width:960px){
+  .board-grid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:780px){
+  .modal-grid{grid-template-columns:1fr;gap:24px;padding:26px 22px}
+  .modal-cover{max-width:320px;width:100%;margin:0 auto}
+  .modal-cover .cover{aspect-ratio:16/10}
+  .bundle{padding:26px 24px}
+}
+
+
+/* ---------- Scroll progress (ECG line filling) ---------- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--pulse);transform-origin:0 50%;transform:scaleX(0);z-index:300;pointer-events:none;display:none}
+@supports (animation-timeline: scroll()){
+  .scroll-progress{display:block;animation:progressGrow linear both;animation-timeline:scroll(root)}
+  @keyframes progressGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .ecg-divider path{stroke-dasharray:1;stroke-dashoffset:1;animation:ecgDraw linear both;animation-timeline:view();animation-range:entry 5% cover 50%}
+  @keyframes ecgDraw{to{stroke-dashoffset:0}}
+  .foot-word{animation:wordWeight linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  @keyframes wordWeight{from{font-weight:250;opacity:.03}to{font-weight:800;opacity:.07}}
+}
+/* ---------- View transitions ---------- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+::view-transition-group(cover-morph){animation-duration:.42s;animation-timing-function:cubic-bezier(.32,.72,.24,1)}
+/* ---------- Cover art: layered light + hairline texture, icon plate ---------- */
+.cover::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(130% 95% at 16% -4%, rgba(255,255,255,.55), transparent 56%),
+    repeating-linear-gradient(0deg, rgba(21,33,58,.05) 0 1px, transparent 1px 10px);
+}
+.cover > *{position:relative;z-index:1}
+.cover-icon{
+  width:60px;height:60px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.6);border:1px solid rgba(21,33,58,.14);border-radius:19px;
+  box-shadow:0 4px 10px rgba(21,33,58,.06);
+}
+.cover-icon svg{width:30px;height:30px}
+.guide .cover-icon{width:50px;height:50px;border-radius:16px}
+.guide .cover-icon svg{width:26px;height:26px}
+/* ---------- Finder ---------- */
+.finder-banner{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  background:var(--gauze);border:1px solid var(--line);border-radius:18px;
+  padding:18px 22px;margin-bottom:26px;
+}
+.fb-icon{flex:none;width:46px;height:46px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pulse)}
+.fb-icon svg{width:22px;height:22px}
+.fb-text{flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px}
+.fb-text strong{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.fb-text span{color:var(--ink-soft);font-size:.92rem}
+.finder-card{max-width:540px}
+.finder-body{padding:34px 36px 30px}
+.fstep{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pulse-text);margin-bottom:10px}
+.fq{font-family:var(--font-display);font-weight:700;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15;margin-bottom:20px}
+.fopt{
+  display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;
+  padding:15px 18px;font-weight:600;font-size:.98rem;margin-bottom:10px;background:var(--card);
+  transition:border-color .18s, background .18s, transform .15s;
+}
+.fopt:hover{border-color:var(--pulse);background:var(--paper)}
+.fopt:active{transform:scale(.985)}
+.fresult{display:flex;gap:22px;align-items:flex-start}
+.fresult-cover{flex:none;width:150px}
+.fresult-cover .cover{aspect-ratio:3/4;height:auto;border-radius:12px;padding:14px}
+.fresult-cover .cover-title{font-size:.98rem}
+.fresult-cover .cover-icon{width:42px;height:42px;border-radius:13px}
+.fresult-cover .cover-icon svg{width:22px;height:22px}
+.fresult-info{flex:1;min-width:0}
+.fresult-info h3{font-family:var(--font-display);font-weight:750;font-size:1.4rem;letter-spacing:-.02em;line-height:1.1;margin:6px 0 8px}
+.fresult-info p{color:var(--ink-soft);font-size:.94rem;margin-bottom:16px}
+.fresult-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.flinks{display:flex;gap:16px;flex-wrap:wrap;font-size:.86rem}
+.flinks button{color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.flinks button:hover{color:var(--pulse-text)}
+.fbundle{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--ink-soft);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fbundle button{font-weight:600;color:var(--pulse-text);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){
+  .finder-body{padding:26px 22px}
+  .fresult{flex-direction:column}
+  .fresult-cover{width:130px}
+}
+@media (prefers-reduced-motion: reduce){
+  .scroll-progress{display:none}
+  .ecg-divider path,.foot-word{animation:none !important}
+}
+
+
+/* ---------- Theme toggle: ECG night switch ---------- */
+.theme-toggle{
+  position:relative;flex:none;width:58px;height:30px;border-radius:99px;padding:0;
+  border:1.5px solid var(--line);cursor:pointer;overflow:hidden;
+  background:linear-gradient(180deg,#EEF2F8,#DDE6F1);
+  transition:background .45s ease,border-color .35s;
+}
+.theme-toggle .tt-ecg{position:absolute;inset:0;width:100%;height:100%;color:#9AA8BF;opacity:.9;transition:color .45s,filter .45s}
+.theme-toggle[aria-checked="true"]{background:linear-gradient(180deg,#0C1322,#1C2842);border-color:rgba(237,234,227,.3)}
+.theme-toggle[aria-checked="true"] .tt-ecg{color:#FF6B52;filter:drop-shadow(0 0 4px rgba(255,107,82,.85))}
+.tt-star{position:absolute;border-radius:99px;background:#EDEAE3;opacity:0;transform:scale(0);transition:opacity .3s,transform .45s cubic-bezier(.34,1.6,.64,1)}
+.tt-star.s1{top:6px;left:11px;width:3px;height:3px;transition-delay:.06s}
+.tt-star.s2{top:19px;left:19px;width:2px;height:2px;transition-delay:.14s}
+.tt-star.s3{top:9px;left:25px;width:2px;height:2px;transition-delay:.22s}
+.theme-toggle[aria-checked="true"] .tt-star{opacity:.95;transform:scale(1);animation:twinkle 2.6s ease-in-out infinite}
+.theme-toggle[aria-checked="true"] .tt-star.s2{animation-delay:.6s}
+.theme-toggle[aria-checked="true"] .tt-star.s3{animation-delay:1.2s}
+@keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.3}}
+.tt-knob{
+  position:absolute;top:2.5px;left:3px;width:23px;height:23px;border-radius:50%;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 30%,#FFE9A6,#F5C64B);
+  box-shadow:0 2px 5px rgba(15,21,36,.42), inset 0 -2px 3px rgba(0,0,0,.14);
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .45s,width .18s;
+}
+.theme-toggle[aria-checked="true"] .tt-knob{transform:translateX(28px);background:radial-gradient(circle at 36% 32%,#F5F8FF,#C6D1E7)}
+.theme-toggle:active .tt-knob{width:27px}
+.theme-toggle[aria-checked="true"]:active .tt-knob{transform:translateX(24px)}
+.tt-sun,.tt-moon{position:absolute;width:15px;height:15px;transition:opacity .3s,transform .5s cubic-bezier(.34,1.4,.64,1)}
+.tt-sun{color:rgba(122,84,0,.6)}
+.tt-moon{color:#5E6C8C;opacity:0;transform:rotate(-90deg) scale(.4)}
+.theme-toggle[aria-checked="true"] .tt-sun{opacity:0;transform:rotate(120deg) scale(.3)}
+.theme-toggle[aria-checked="true"] .tt-moon{opacity:1;transform:rotate(0) scale(1)}
+
+/* circular theme reveal */
+html.theme-wipe::view-transition-old(root){animation:none}
+html.theme-wipe::view-transition-new(root){animation:themeWipe .55s ease-out both}
+@keyframes themeWipe{
+  from{clip-path:circle(0px at var(--theme-x,90%) var(--theme-y,26px))}
+  to{clip-path:circle(150vmax at var(--theme-x,90%) var(--theme-y,26px))}
+}
+
+/* touch targets */
+.cart-remove{padding:8px 6px;margin:-8px -2px}
+.flinks button{padding:8px 2px}
+.fbundle button{padding:6px 2px}
+.fback{display:inline-block;font-size:.85rem;color:var(--ink-soft);margin-bottom:10px;padding:7px 6px;margin-left:-6px;text-decoration:underline;text-underline-offset:3px}
+.fback:hover{color:var(--pulse-text)}
+
+@media (max-width:560px){
+  .logo{font-size:1.22rem;gap:7px}
+  .logo svg{width:22px;height:22px}
+  .nav-actions{gap:8px}
+  .cart-btn{padding:9px 11px}
+  .cart-btn .cart-ic{display:block}
+  .cart-btn span[data-i18n="nav.cart"]{display:none}
+  .menu-btn{width:38px;height:38px}
+}
+@media (max-width:430px){
+  .nav-actions{gap:9px}
+}
+@media (max-width:390px){
+  .hero h1{font-size:clamp(2.05rem,10.5vw,2.6rem)}
+}
+
+/* ---------- Print: fridge-ready ---------- */
+@media print{
+  .nav,.scroll-progress,.mobile-menu,.btn,.btn-row,.add-btn,.sample-btn,.finder-banner,.chips,
+  .capture-card,.drawer,.overlay,.toast,.modal,.lang-switch,.theme-toggle,.fan,.foot-word,
+  .foot-grid,.cart-btn,.ecg-divider,.paywall{display:none !important}
+  body{background:#fff;color:#15213A}
+  body::after{display:none}
+  section{padding:22px 0}
+  .cover,.spread,.pg,.avatar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .spread{transform:none;box-shadow:none}
+}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease, transform .7s cubic-bezier(.22,.7,.3,1)}
+/* hover-lift components: fade only, keep their own snappy transforms */
+.guide.reveal,.step.reveal,.faq-item.reveal{transform:none}
+.guide.reveal.in{transition:opacity .7s ease, transform .3s, box-shadow .3s}
+.step.reveal.in{transition:opacity .7s ease, transform .3s, box-shadow .3s}
+.faq-item.reveal.in{transition:opacity .7s ease, box-shadow .25s}
+/* fan cards: compose entrance with their rotation */
+.cover-card.reveal{transform:translateY(26px) rotate(var(--rot))}
+.cover-card.reveal.in{transform:translateY(0) rotate(var(--rot));transition:opacity .7s ease, transform .45s cubic-bezier(.34,1.4,.64,1)}
+.cover-card.reveal.in:hover{transform:translateY(-10px) rotate(0deg)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .fan{height:390px;max-width:520px;margin:0 auto;width:100%}
+  .inside-grid{grid-template-columns:1fr;gap:48px}
+  .steps-grid,.quotes-grid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1020px){
+  .nav-links{display:none}
+  .menu-btn{display:flex}
+  .nav-actions{flex:1;justify-content:flex-end}
+  .theme-toggle{margin-left:auto;margin-right:auto}
+  .mobile-menu{
+    display:flex;flex-direction:column;gap:4px;padding:10px 28px 20px;
+    border-bottom:1px solid var(--line);background:rgba(250,249,246,.97);
+    position:absolute;left:0;right:0;top:70px;
+    transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .25s;
+  }
+  .mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
+  .mobile-menu a{padding:12px 0;font-weight:600;font-size:1.05rem;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:none}
+}
+@media (max-width:760px){
+  section{padding:70px 0}
+  .spread{transform:none;grid-template-columns:1fr}
+  .pg{min-height:0}
+  .pg:first-child{border-radius:14px 14px 3px 3px}
+  .pg:last-child{border-radius:3px 3px 14px 14px}
+  .capture-form{flex-direction:column}
+  .capture-card{padding:48px 24px}
+  .strip-inner{justify-content:flex-start;row-gap:10px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .fan{height:300px}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  .cover-card.reveal,.cover-card.reveal.in{transform:rotate(var(--rot))}
+  .ecg-path{stroke-dashoffset:0;animation:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}.cover-card.reveal{transform:rotate(var(--rot))}</style></noscript>
+<!-- Structured data: update with real domain URLs, reviewer Person entities, and real reviews at launch -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "VitaGuide", "description": "A small digital press for plain-language health guides, reviewed by clinicians.", "foundingDate": "2026"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "VitaGuide", "inLanguage": ["en", "nb"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "VitaGuide library", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Break the Loop", "description": "How to change a bad habit for good — the cue-craving-reward cycle, and a 30-day plan that survives bad weeks.", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Stroke, Explained", "description": "All about stroke: the warning signs to act on in minutes, what happens in hospital, and what recovery really looks like.", "offers": {"@type": "Offer", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Living Well with Diabetes", "description": "Daily life with type 2 diabetes — food without fear, reading your numbers, and the routines that make it manageable.", "offers": {"@type": "Offer", "price": "12", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Plate by Plate", "description": "Everyday nutrition without the diet noise — reading labels, building a balanced plate, and eating well on a normal budget.", "offers": {"@type": "Offer", "price": "11", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Understanding Anxiety", "description": "What anxiety does in your body, why it feels so convincing, and evidence-based ways to steady yourself day to day.", "offers": {"@type": "Offer", "price": "11", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Start Where You Are", "description": "A beginner's plan for getting stronger after years away — no gym required, just steady progress.", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "The Healthy Semester", "description": "Sleep, stress, and real food on a student budget — how to stay well through exam season.", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Sleep, Repaired", "description": "Why you wake at 3 a.m., what actually helps, and a two-week reset plan.", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Blood Pressure Basics", "description": "What the two numbers mean, how to measure at home properly, and the changes with the biggest payoff.", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exactly do I get when I buy a guide?", "acceptedAnswer": {"@type": "Answer", "text": "A download link for the PDF and EPUB versions, sent to your email within a minute of purchase. Both are yours to keep — read them on a phone, tablet, e-reader, or print them out."}}, {"@type": "Question", "name": "Is this medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Our guides are educational — they help you understand a topic and ask better questions. They never replace your doctor, nurse, or pharmacist, and every guide says so clearly. If you think you're having an emergency, call your local emergency number."}}, {"@type": "Question", "name": "How do you keep the guides accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Each guide is written with published clinical guidelines as its backbone, reviewed and signed off by a named clinician from our review board, and carries a visible \"last reviewed\" date. When guidance changes, we revise the guide and email you the new edition free of charge."}}, {"@type": "Question", "name": "Can I share a guide with my family?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — within your household. If you're caring for someone, the guide is meant to be read together. For clinics or organizations that want to distribute copies, write to us for a group license."}}, {"@type": "Question", "name": "What if a guide isn't right for me?", "acceptedAnswer": {"@type": "Answer", "text": "Email us within 30 days and we'll refund you in full, no questions asked. Health information only helps if it actually helps you."}}]}</script>
+</head>
+<body>
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<a class="skip-link" href="#library" data-i18n="skip">Skip to the guides</a>
+
+<!-- ===== Nav ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="VitaGuide home" data-i18n-aria="a11y.home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6.5 12 9 5 12.5 19 15.5 9 17 12 22 12"/></svg>
+      <span class="logo-text"><span class="logo-vita">Vita</span>Guide</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#library" data-i18n="nav.lib">Library</a>
+      <a href="#inside" data-i18n="nav.inside">Look inside</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#board" data-i18n="nav.board">Review board</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch to dark mode">
+        <svg class="tt-ecg" viewBox="0 0 58 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="2 15 14 15 18 8 23 22 27 15 36 15 40 10 43 20 46 15 56 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tt-star s1"></span><span class="tt-star s2"></span><span class="tt-star s3"></span>
+        <span class="tt-knob">
+          <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+          <svg class="tt-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        </span>
+      </button>
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language" data-i18n-aria="a11y.lang">
+          <span class="flag" id="langFlag"><svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 60 30M60 0 0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></span><span id="langCode">EN</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language" data-i18n-aria="a11y.langMenu">
+          <li><button class="lang-opt" role="option" data-lang="en" lang="en" aria-selected="true"><span class="flag"><svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 60 30M60 0 0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></span>English<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button></li>
+          <li><button class="lang-opt" role="option" data-lang="nb" lang="nb" aria-selected="false"><span class="flag"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#BA0C2F"/><path d="M8 0v16M0 8h22" stroke="#fff" stroke-width="4"/><path d="M8 0v16M0 8h22" stroke="#00205B" stroke-width="2"/></svg></span>Norsk (bokmål)<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button></li>
+        </ul>
+      </div>
+      <button class="cart-btn" id="cartOpen" aria-label="Open cart" data-i18n-aria="a11y.cart">
+        <svg class="cart-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 8h13.2l-1.2 10.1a2 2 0 0 1-2 1.9H8.6a2 2 0 0 1-2-1.9L5.4 8z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg>
+        <span data-i18n="nav.cart">Cart</span>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" data-i18n-aria="a11y.menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="14" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#library" data-i18n="nav.lib">Library</a>
+    <a href="#inside" data-i18n="nav.inside">Look inside</a>
+    <a href="#how" data-i18n="nav.how">How it works</a>
+    <a href="#board" data-i18n="nav.board">Review board</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ===== Hero ===== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Digital health guides · PDF &amp; EPUB</p>
+      <h1 id="hero-title" data-i18n="hero.h1">Understand your <span class="ecg-word">health,<svg viewBox="0 0 300 40" aria-hidden="true" preserveAspectRatio="none"><path class="ecg-path" vector-effect="non-scaling-stroke" pathLength="1" d="M2 24 H80 L92 24 L101 13 L110 30 L118 24 H176 L188 24 L196 15 L203 29 L209 24 H298"/></svg></span><br> one guide at a time.</h1>
+      <p class="hero-lede" data-i18n="hero.lede">Short, honest guides on the topics your doctor never has time to explain — written in <mark>plain language</mark>, reviewed by clinicians, and yours to keep on any device.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#library"><span data-i18n="hero.cta1">Browse the guides</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <button class="btn btn-ghost" id="finderOpen" data-i18n="hero.cta2">Find my guide — 30 seconds</button>
+      </div>
+    </div>
+
+    <div class="fan" aria-hidden="true">
+      <div class="cover-card reveal" data-delay="150">
+        <div class="cover" style="--cover-bg:#E5EBF3;--cover-fold:#c8d3e4">
+          <span class="cover-topic" data-i18n="g.habit.label">Everyday Health · No. 01</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><polyline points="20.5 2.5 20.5 6.5 16.5 6.5"/></svg></span>
+          <span class="cover-title" data-i18n="g.habit.t">Break the Loop</span>
+          <span class="cover-imprint"><span>VitaGuide</span><span data-i18n="g.habit.pp">44 pp.</span></span>
+        </div>
+      </div>
+      <div class="cover-card reveal" data-delay="0">
+        <div class="cover" style="--cover-bg:#F6E2DC;--cover-fold:#e6c4ba">
+          <span class="cover-topic" data-i18n="g.stroke.label">Chronic Conditions · No. 02</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10.5H12l1-8.5z"/></svg></span>
+          <span class="cover-title" data-i18n="g.stroke.t">Stroke, Explained</span>
+          <span class="cover-imprint"><span>VitaGuide</span><span data-i18n="g.stroke.pp">56 pp.</span></span>
+        </div>
+      </div>
+      <div class="cover-card reveal" data-delay="300">
+        <div class="cover" style="--cover-bg:#E0EDE2;--cover-fold:#c3d9c7">
+          <span class="cover-topic" data-i18n="g.diabetes.label">Chronic Conditions · No. 03</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8s6.4 6.6 6.4 11a6.4 6.4 0 0 1-12.8 0c0-4.4 6.4-11 6.4-11z"/></svg></span>
+          <span class="cover-title" data-i18n="g.diabetes.t">Living Well with Diabetes</span>
+          <span class="cover-imprint"><span>VitaGuide</span><span data-i18n="g.diabetes.pp">62 pp.</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Trust strip ===== -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span data-i18n="strip.1">Reviewed by clinicians</span>
+    <span data-i18n="strip.2">Instant download</span>
+    <span data-i18n="strip.3">Read on any device</span>
+    <span data-i18n="strip.4">Free lifetime updates</span>
+    <span data-i18n="strip.5">30-day guarantee</span>
+  </div>
+</div>
+
+<!-- ===== Library ===== -->
+<section class="shop" id="library" aria-labelledby="library-title">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <p class="eyebrow" data-i18n="lib.eyebrow">The library</p>
+        <h2 class="section-title" id="library-title" data-i18n="lib.title">Guides for the questions<br>you actually have</h2>
+      </div>
+      <div class="chips" role="group" aria-label="Filter guides by topic" data-i18n-aria="a11y.filter">
+        <button class="chip active" data-topic="all" data-i18n="chip.all">All</button>
+        <button class="chip" data-topic="health" data-i18n="chip.health">Everyday Health</button>
+        <button class="chip" data-topic="student" data-i18n="chip.student">Student Resources</button>
+        <button class="chip" data-topic="nutrition" data-i18n="chip.nutrition">Nutrition</button>
+        <button class="chip" data-topic="mental" data-i18n="chip.mental">Mental Health</button>
+        <button class="chip" data-topic="fitness" data-i18n="chip.fitness">Fitness</button>
+        <button class="chip" data-topic="chronic" data-i18n="chip.chronic">Chronic Conditions</button>
+      </div>
+    </div>
+
+    <div class="finder-banner reveal">
+      <span class="fb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="20.5" y1="20.5" x2="15.3" y2="15.3"/><polyline points="7.2 10.5 9 10.5 10 8 11.5 13 12.6 10.5 13.8 10.5"/></svg></span>
+      <div class="fb-text">
+        <strong data-i18n="finder.banner">Not sure where to start?</strong>
+        <span data-i18n="finder.bannerSub">Answer three quick questions and we'll point you to the right guide.</span>
+      </div>
+      <button class="btn btn-ghost" id="finderOpen2" data-i18n="finder.bannerBtn">Find my guide</button>
+    </div>
+
+    <div class="grid" id="guideGrid">
+
+      <article class="guide reveal" data-topic="health" data-delay="0">
+        <button class="cover-wrap" data-open="habit" aria-label="View details: Break the Loop"><div class="cover" style="--cover-bg:#E5EBF3;--cover-fold:#c8d3e4">
+          <span class="cover-topic" data-i18n="g.habit.label">Everyday Health · No. 01</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><polyline points="20.5 2.5 20.5 6.5 16.5 6.5"/></svg></span>
+          <span class="cover-title" data-i18n="g.habit.t">Break the Loop</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.habit.t">Break the Loop</h3>
+          <p class="guide-blurb" data-i18n="g.habit.blurb">How to change a bad habit for good — the cue–craving–reward cycle, and a 30-day plan that survives bad weeks.</p>
+          <p class="guide-meta" data-i18n="g.habit.meta">PDF + EPUB · 44 pages · Reviewed May 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="habit">$9</span>
+            <button class="add-btn" data-id="habit" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="chronic" data-delay="80">
+        <button class="cover-wrap" data-open="stroke" aria-label="View details: Stroke, Explained"><div class="cover" style="--cover-bg:#F6E2DC;--cover-fold:#e6c4ba">
+          <span class="cover-topic" data-i18n="g.stroke.label">Chronic Conditions · No. 02</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10.5H12l1-8.5z"/></svg></span>
+          <span class="cover-title" data-i18n="g.stroke.t">Stroke, Explained</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.stroke.t">Stroke, Explained</h3>
+          <p class="guide-blurb" data-i18n="g.stroke.blurb">All about stroke: the warning signs to act on in minutes, what happens in hospital, and what recovery really looks like.</p>
+          <p class="guide-meta" data-i18n="g.stroke.meta">PDF + EPUB · 56 pages · Reviewed Jun 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="stroke">$12</span>
+            <button class="add-btn" data-id="stroke" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="chronic" data-delay="160">
+        <button class="cover-wrap" data-open="diabetes" aria-label="View details: Living Well with Diabetes"><div class="cover" style="--cover-bg:#E0EDE2;--cover-fold:#c3d9c7">
+          <span class="cover-topic" data-i18n="g.diabetes.label">Chronic Conditions · No. 03</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8s6.4 6.6 6.4 11a6.4 6.4 0 0 1-12.8 0c0-4.4 6.4-11 6.4-11z"/></svg></span>
+          <span class="cover-title" data-i18n="g.diabetes.t">Living Well with Diabetes</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.diabetes.t">Living Well with Diabetes</h3>
+          <p class="guide-blurb" data-i18n="g.diabetes.blurb">Daily life with type 2 — food without fear, reading your numbers, and the routines that make it manageable.</p>
+          <p class="guide-meta" data-i18n="g.diabetes.meta">PDF + EPUB · 62 pages · Reviewed Jun 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="diabetes">$12</span>
+            <button class="add-btn" data-id="diabetes" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="nutrition" data-delay="0">
+        <button class="cover-wrap" data-open="plate" aria-label="View details: Plate by Plate"><div class="cover" style="--cover-bg:#EFF0D5;--cover-fold:#dadfa9">
+          <span class="cover-topic" data-i18n="g.plate.label">Nutrition · No. 04</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.3 6.2c2.7 0 4.7 2.4 4.7 5.5 0 4.3-2.9 8.5-5.2 8.5-.9 0-1.6-.6-2.8-.6s-1.9.6-2.8.6C6.9 20.2 4 16 4 11.7c0-3.1 2-5.5 4.7-5.5 1.3 0 2.2.7 3.3.7s2-.7 3.3-.7z"/><path d="M12 6.4C12 4.6 13.3 3 15 2.8"/></svg></span>
+          <span class="cover-title" data-i18n="g.plate.t">Plate by Plate</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.plate.t">Plate by Plate</h3>
+          <p class="guide-blurb" data-i18n="g.plate.blurb">Everyday nutrition without the diet noise — reading labels, building a balanced plate, and eating well on a normal budget.</p>
+          <p class="guide-meta" data-i18n="g.plate.meta">PDF + EPUB · 52 pages · Reviewed Apr 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="plate">$11</span>
+            <button class="add-btn" data-id="plate" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="mental" data-delay="80">
+        <button class="cover-wrap" data-open="anxiety" aria-label="View details: Understanding Anxiety"><div class="cover" style="--cover-bg:#DCEDF0;--cover-fold:#b9d8dd">
+          <span class="cover-topic" data-i18n="g.anxiety.label">Mental Health · No. 05</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span>
+          <span class="cover-title" data-i18n="g.anxiety.t">Understanding Anxiety</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.anxiety.t">Understanding Anxiety</h3>
+          <p class="guide-blurb" data-i18n="g.anxiety.blurb">What anxiety does in your body, why it feels so convincing, and evidence-based ways to steady yourself day to day.</p>
+          <p class="guide-meta" data-i18n="g.anxiety.meta">PDF + EPUB · 48 pages · Reviewed May 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="anxiety">$11</span>
+            <button class="add-btn" data-id="anxiety" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="fitness" data-delay="160">
+        <button class="cover-wrap" data-open="fitness" aria-label="View details: Start Where You Are"><div class="cover" style="--cover-bg:#FBE9D2;--cover-fold:#ecd3ab">
+          <span class="cover-topic" data-i18n="g.fitness.label">Fitness · No. 06</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.7 7.5v9M17.3 7.5v9M3.5 9.5v5M20.5 9.5v5M6.7 12h10.6"/></svg></span>
+          <span class="cover-title" data-i18n="g.fitness.t">Start Where You Are</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.fitness.t">Start Where You Are</h3>
+          <p class="guide-blurb" data-i18n="g.fitness.blurb">A beginner's plan for getting stronger after years away — no gym required, no punishing schedules, just steady progress.</p>
+          <p class="guide-meta" data-i18n="g.fitness.meta">PDF + EPUB · 42 pages · Reviewed Mar 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="fitness">$9</span>
+            <button class="add-btn" data-id="fitness" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="student" data-delay="0">
+        <button class="cover-wrap" data-open="student" aria-label="View details: The Healthy Semester"><div class="cover" style="--cover-bg:#F2EAD8;--cover-fold:#e2d5b8">
+          <span class="cover-topic" data-i18n="g.student.label">Student Resources · No. 07</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.7 12 13.4l9.5-4.7L12 4z"/><path d="M6.3 11v4.1c0 1.5 2.6 2.9 5.7 2.9s5.7-1.4 5.7-2.9V11"/><path d="M21.5 8.7v4.8"/></svg></span>
+          <span class="cover-title" data-i18n="g.student.t">The Healthy Semester</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.student.t">The Healthy Semester</h3>
+          <p class="guide-blurb" data-i18n="g.student.blurb">Sleep, stress, and real food on a student budget — how to stay well through exam season and everything after it.</p>
+          <p class="guide-meta" data-i18n="g.student.meta">PDF + EPUB · 46 pages · Reviewed Feb 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="student">$9</span>
+            <button class="add-btn" data-id="student" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="health" data-delay="80">
+        <button class="cover-wrap" data-open="sleep" aria-label="View details: Sleep, Repaired"><div class="cover" style="--cover-bg:#E9E3F2;--cover-fold:#d2c8e3">
+          <span class="cover-topic" data-i18n="g.sleep.label">Everyday Health · No. 08</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.5 8.5 0 1 1 10 3.5a7 7 0 0 0 10.5 10.5z"/></svg></span>
+          <span class="cover-title" data-i18n="g.sleep.t">Sleep, Repaired</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.sleep.t">Sleep, Repaired</h3>
+          <p class="guide-blurb" data-i18n="g.sleep.blurb">Why you wake at 3 a.m., what actually helps, and a two-week reset plan that doesn't require a perfect life.</p>
+          <p class="guide-meta" data-i18n="g.sleep.meta">PDF + EPUB · 40 pages · Reviewed Apr 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="sleep">$9</span>
+            <button class="add-btn" data-id="sleep" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide reveal" data-topic="chronic" data-delay="160">
+        <button class="cover-wrap" data-open="bp" aria-label="View details: Blood Pressure Basics"><div class="cover" style="--cover-bg:#ECECE7;--cover-fold:#d6d6cc">
+          <span class="cover-topic" data-i18n="g.bp.label">Chronic Conditions · No. 09</span>
+          <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5a8 8 0 1 1 15 0"/><line x1="12" y1="15.5" x2="16.2" y2="10.2"/><circle cx="12" cy="15.5" r="1.3"/></svg></span>
+          <span class="cover-title" data-i18n="g.bp.t">Blood Pressure Basics</span>
+        </div></button>
+        <div class="guide-body">
+          <h3 class="guide-title" data-i18n="g.bp.t">Blood Pressure Basics</h3>
+          <p class="guide-blurb" data-i18n="g.bp.blurb">What the two numbers mean, how to measure at home properly, and the changes with the biggest payoff.</p>
+          <p class="guide-meta" data-i18n="g.bp.meta">PDF + EPUB · 38 pages · Reviewed May 2026</p>
+          <div class="guide-foot">
+            <span class="price" data-price="bp">$9</span>
+            <button class="add-btn" data-id="bp" data-i18n="act.add">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="bundle reveal">
+      <div class="bundle-stack" aria-hidden="true">
+        <span style="background:#E5EBF3"></span><span style="background:#F6E2DC"></span><span style="background:#E0EDE2"></span><span style="background:#EFF0D5"></span><span style="background:#DCEDF0"></span><span style="background:#FBE9D2"></span><span style="background:#F2EAD8"></span><span style="background:#E9E3F2"></span><span style="background:#ECECE7"></span>
+      </div>
+      <div class="bundle-info">
+        <h3 data-i18n="g.bundle.t">The Complete Library</h3>
+        <p data-i18n="bundle.p">All nine guides in one download — every category covered, every future edition included.</p>
+      </div>
+      <div class="bundle-buy">
+        <span class="bundle-was" data-price="bundleWas">$91</span>
+        <span class="price" data-price="bundle">$59</span>
+        <span class="save-pill" data-i18n="bundle.save">Save $32</span>
+        <button class="btn btn-primary" id="bundleAdd" data-i18n="act.bundle">Add bundle</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ecg-divider" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M0 22 H240 L252 22 L260 6 L268 38 L276 22 H560 L572 22 L580 8 L587 34 L594 22 H900 L912 22 L920 6 L928 38 L936 22 H1200"/></svg>
+
+<!-- ===== Look inside ===== -->
+<section class="inside" id="inside" aria-labelledby="inside-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="inside.eyebrow">Look inside</p>
+    <h2 class="section-title" id="inside-title" data-i18n="inside.title">Built to be read,<br>not just downloaded</h2>
+    <p class="section-sub" data-i18n="inside.sub">Every guide follows the same promise: no jargon, no scare tactics, no 300-page padding. Just what you need to know, and what to do next.</p>
+
+    <div class="inside-grid">
+      <div class="inside-points">
+        <div class="point reveal" data-delay="0">
+          <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14"/></svg></span>
+          <div>
+            <h3 data-i18n="inside.p1h">Plain language, checked twice</h3>
+            <p data-i18n="inside.p1">Written at an accessible reading level, then reviewed by a licensed clinician before publication.</p>
+          </div>
+        </div>
+        <div class="point reveal" data-delay="90">
+          <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div>
+            <h3 data-i18n="inside.p2h">Checklists you can act on</h3>
+            <p data-i18n="inside.p2">Symptom checkers, question lists for your next appointment, and printable one-page summaries.</p>
+          </div>
+        </div>
+        <div class="point reveal" data-delay="180">
+          <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9"/><polyline points="21 3 21 8 16 8"/></svg></span>
+          <div>
+            <h3 data-i18n="inside.p3h">Updated when guidance changes</h3>
+            <p data-i18n="inside.p3">Medicine moves. When a guide is revised, the new edition lands in your inbox — free, forever.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spread reveal" data-delay="120" aria-label="Sample spread from Stroke, Explained">
+        <div class="pg">
+          <span class="pg-tag" data-i18n="spread.tag1">Stroke, Explained · Ch. 2</span>
+          <h4 data-i18n="spread.h1">The four signs that can't wait</h4>
+          <p data-i18n="spread.p1"><mark>Face drooping, arm weakness, speech trouble — it's time to call emergency services.</mark> Minutes matter more than certainty: paramedics would rather come for a false alarm than arrive late.</p>
+          <div class="textline"></div>
+          <div class="textline w80"></div>
+          <div class="textline"></div>
+          <div class="textline w60"></div>
+          <p class="note" data-i18n="spread.note">Keep this page on the fridge — every second counts. — Ed.</p>
+          <div class="pg-num"><span>VitaGuide</span><span>14</span></div>
+        </div>
+        <div class="pg">
+          <span class="pg-tag" data-i18n="spread.tag2">Your 2-minute check</span>
+          <h4 data-i18n="spread.h2">Before your next appointment</h4>
+          <ul class="check-list">
+            <li data-i18n="spread.c1">Write down when the symptoms started</li>
+            <li data-i18n="spread.c2">List every medication, including vitamins</li>
+            <li data-i18n="spread.c3">Note your last blood pressure reading</li>
+            <li data-i18n="spread.c4">Bring one question you're afraid to ask</li>
+            <li data-i18n="spread.c5">Ask who to call if something changes</li>
+          </ul>
+          <div class="pg-num"><span>VitaGuide</span><span>15</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== How it works ===== -->
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+    <h2 class="section-title" id="how-title" data-i18n="how.title">From question to answer<br>in about a minute</h2>
+    <div class="steps-grid">
+      <div class="step reveal" data-delay="0">
+        <span class="step-num" data-i18n="how.n1">Step 01</span>
+        <h3 data-i18n="how.h1">Pick your guide</h3>
+        <p data-i18n="how.p1">Browse by topic or search the question that's on your mind. Every guide shows its length, format, and last review date up front.</p>
+      </div>
+      <div class="step reveal" data-delay="90">
+        <span class="step-num" data-i18n="how.n2">Step 02</span>
+        <h3 data-i18n="how.h2">Pay once, download instantly</h3>
+        <p data-i18n="how.p2">Secure checkout, no subscription. Your PDF and EPUB arrive by email and stay in your VitaGuide library.</p>
+      </div>
+      <div class="step reveal" data-delay="180">
+        <span class="step-num" data-i18n="how.n3">Step 03</span>
+        <h3 data-i18n="how.h3">Read anywhere, keep forever</h3>
+        <p data-i18n="how.p3">Phone, tablet, e-reader, or printed and stuck to the fridge. Future editions are free — you never buy the same guide twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== Review board ===== -->
+<!-- PLACEHOLDER PROFILES: replace with your real, licensed reviewers before launch -->
+<section class="board" id="board" aria-labelledby="board-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="board.eyebrow">Our review board</p>
+    <h2 class="section-title" id="board-title" data-i18n="board.title">Every guide carries<br>a reviewer's name</h2>
+    <p class="section-sub" data-i18n="board.sub">"Reviewed by clinicians" means nothing without names. These are ours — each guide lists who reviewed it and when, and no guide ships without a sign-off.</p>
+    <div class="board-grid">
+      <div class="reviewer reveal" data-delay="0">
+        <span class="avatar" style="background:#E5EBF3">AO</span>
+        <h3>Dr. Amara Osei</h3>
+        <p class="creds" data-i18n="board.c1">MD · Internal medicine</p>
+        <p data-i18n="board.b1">Twelve years in primary care. Reviews our chronic-condition, sleep, and mental-health titles.</p>
+      </div>
+      <div class="reviewer reveal" data-delay="90">
+        <span class="avatar" style="background:#F6E2DC">TL</span>
+        <h3>Tomas Lindqvist</h3>
+        <p class="creds" data-i18n="board.c2">RN · Stroke rehabilitation</p>
+        <p data-i18n="board.b2">Rehabilitation nurse on a neurology ward. Leads the reviews for stroke, recovery, and fitness guides.</p>
+      </div>
+      <div class="reviewer reveal" data-delay="180">
+        <span class="avatar" style="background:#EFF0D5">PR</span>
+        <h3>Priya Raman</h3>
+        <p class="creds" data-i18n="board.c3">RD · Registered dietitian</p>
+        <p data-i18n="board.b3">Dietitian focused on everyday, budget-first nutrition. Reviews our food and student titles.</p>
+      </div>
+    </div>
+    <p class="board-process reveal" data-i18n="board.process"><b>Written</b> by a health writer <span class="arrow">→</span> <b>checked</b> against national clinical guidance <span class="arrow">→</span> <b>reviewed &amp; signed</b> by a board clinician <span class="arrow">→</span> <b>dated</b>, and revised when guidance changes</p>
+  </div>
+</section>
+
+<!-- ===== Quotes ===== -->
+<!-- SAMPLE QUOTES: replace with real customer reviews before launch -->
+<section class="quotes" aria-labelledby="quotes-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="quotes.eyebrow">From readers</p>
+    <h2 class="section-title" id="quotes-title" data-i18n="quotes.title">Read at kitchen tables,<br>waiting rooms, and 3 a.m.</h2>
+    <div class="quotes-grid">
+      <figure class="quote reveal" data-delay="0">
+        <p data-i18n="quotes.q1">"After my dad's stroke I got a folder of hospital leaflets I couldn't face. This guide I read in one evening — and finally understood what the doctors had been telling us."</p>
+        <figcaption class="quote-who" data-i18n="quotes.w1"><strong>Marta K.</strong>Bought Stroke, Explained</figcaption>
+      </figure>
+      <figure class="quote reveal" data-delay="90">
+        <p data-i18n="quotes.q2">"Diagnosed with type 2 in January. The food chapter alone was worth it — no forbidden lists, just how to build a plate I can live with."</p>
+        <figcaption class="quote-who" data-i18n="quotes.w2"><strong>Deniz A.</strong>Bought Living Well with Diabetes</figcaption>
+      </figure>
+      <figure class="quote reveal" data-delay="180">
+        <p data-i18n="quotes.q3">"I've quit smoking four times before. The difference this time was understanding the loop instead of fighting it. Day 112."</p>
+        <figcaption class="quote-who" data-i18n="quotes.w3"><strong>Jonas P.</strong>Bought Break the Loop</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center" data-i18n="faq.eyebrow">Questions</p>
+    <h2 class="section-title" id="faq-title" style="text-align:center" data-i18n="faq.title">Before you ask</h2>
+    <div class="faq-list">
+      <details class="faq-item reveal" data-delay="0">
+        <summary data-i18n="faq.q1">What exactly do I get when I buy a guide?</summary>
+        <p data-i18n="faq.a1">A download link for the PDF and EPUB versions, sent to your email within a minute of purchase. Both are yours to keep — read them on a phone, tablet, e-reader, or print them out.</p>
+      </details>
+      <details class="faq-item reveal" data-delay="60">
+        <summary data-i18n="faq.q2">Is this medical advice?</summary>
+        <p data-i18n="faq.a2">No. Our guides are educational — they help you understand a topic and ask better questions. They never replace your doctor, nurse, or pharmacist, and every guide says so clearly. If you think you're having an emergency, call your local emergency number.</p>
+      </details>
+      <details class="faq-item reveal" data-delay="120">
+        <summary data-i18n="faq.q3">How do you keep the guides accurate?</summary>
+        <p data-i18n="faq.a3">Each guide is written with published clinical guidelines as its backbone, reviewed and signed off by a named clinician from our review board, and carries a visible "last reviewed" date. When guidance changes, we revise the guide and email you the new edition free of charge.</p>
+      </details>
+      <details class="faq-item reveal" data-delay="180">
+        <summary data-i18n="faq.q4">Can I share a guide with my family?</summary>
+        <p data-i18n="faq.a4">Yes — within your household. If you're caring for someone, the guide is meant to be read together. For clinics or organizations that want to distribute copies, write to us for a group license.</p>
+      </details>
+      <details class="faq-item reveal" data-delay="240">
+        <summary data-i18n="faq.q5">What if a guide isn't right for me?</summary>
+        <p data-i18n="faq.a5">Email us within 30 days and we'll refund you in full, no questions asked. Health information only helps if it actually helps you.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Capture ===== -->
+<section aria-labelledby="capture-title" style="padding-top:20px">
+  <div class="wrap">
+    <div class="capture-card reveal">
+      <svg class="ecg-bg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M0 30 H180 L196 30 L208 6 L220 52 L232 30 H520 L536 30 L548 10 L558 46 L568 30 H880 L896 30 L908 6 L920 52 L932 30 H1200"/></svg>
+      <h2 id="capture-title" data-i18n="cap.title">Try a chapter on us</h2>
+      <p data-i18n="cap.p">Get the first chapter of Break the Loop free, plus one plain-language health explainer a month. No noise, unsubscribe anytime.</p>
+      <form class="capture-form" id="captureForm">
+        <input type="email" required placeholder="you@example.com" data-i18n-ph="cap.ph" aria-label="Email address" data-i18n-aria="cap.aria">
+        <button class="btn btn-primary" type="submit" data-i18n="cap.btn">Get the free chapter</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pulse)"><polyline points="2 12 6.5 12 9 5 12.5 19 15.5 9 17 12 22 12"/></svg>
+          <span class="logo-text"><span class="logo-vita">Vita</span>Guide</span>
+        </a>
+        <p data-i18n="foot.brand">A small digital press for plain-language health guides. Founded 2026.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.h1">Library</h4>
+        <a href="#library" data-i18n="foot.l1">Everyday Health</a>
+        <a href="#library" data-i18n="foot.l2">Student Resources</a>
+        <a href="#library" data-i18n="foot.l3">Nutrition</a>
+        <a href="#library" data-i18n="foot.l4">Mental Health</a>
+        <a href="#library" data-i18n="foot.l5">Fitness</a>
+        <a href="#library" data-i18n="foot.l6">Chronic Conditions</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.h2">Company</h4>
+        <a href="#" data-i18n="foot.c1">About us</a>
+        <a href="#board" data-i18n="foot.c2">Our review board</a>
+        <a href="#" data-i18n="foot.c3">Write for us</a>
+        <a href="#" data-i18n="foot.c4">Group licenses</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.h3">Help</h4>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#" data-i18n="foot.h3b">Contact</a>
+        <a href="#" data-i18n="foot.h3c">Refunds</a>
+        <a href="#" data-i18n="foot.h3d">Privacy &amp; terms</a>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">VitaGuide.</div>
+    <div class="foot-legal">
+      <p class="disclaimer" data-i18n="foot.disc">VitaGuide content is educational and doesn't replace advice from your doctor, nurse, or pharmacist. If you think you're having an emergency, call your local emergency number. If you're in crisis or having thoughts of self-harm, contact a crisis helpline right away.</p>
+      <p>© 2026 VitaGuide</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===== Guide detail modal ===== -->
+<div class="modal" id="guideModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="drawer-close modal-close" id="modalClose" aria-label="Close details" data-i18n-aria="a11y.modalClose">✕</button>
+    <div class="modal-grid">
+      <div class="modal-cover" id="modalCover" aria-hidden="true"></div>
+      <div class="modal-info">
+        <p class="cover-topic" id="modalCat" style="color:var(--pulse-text);opacity:1"></p>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <p class="review-line" id="modalReview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="modalReviewText"></span>
+        </p>
+        <div class="crisis-note" id="modalCrisis" hidden data-i18n="modal.crisis">In crisis or having thoughts of self-harm? Contact your local emergency number or a crisis helpline now — this guide is not for emergencies.</div>
+        <div class="preview" id="modalPreview" hidden>
+          <h4 class="modal-h4" data-i18n="preview.h">Read a preview</h4>
+          <div class="preview-body" id="modalPreviewBody"></div>
+          <div class="paywall">
+            <span class="paywall-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            <p class="paywall-title" data-i18n="preview.title">Keep reading</p>
+            <p class="paywall-sub" data-i18n="preview.sub">You're reading a free preview. Unlock the full guide to get the rest.</p>
+            <button class="btn btn-primary paywall-btn" id="modalUnlock"></button>
+          </div>
+        </div>
+        <h4 class="modal-h4" data-i18n="modal.inside">What's inside</h4>
+        <ol class="toc" id="modalToc"></ol>
+        <p class="sources-line" data-i18n="modal.sources">Built on current national clinical guidance — the full reference list is printed inside every guide.</p>
+        <div class="modal-actions" id="modalActions">
+          <span class="price" id="modalPrice"></span>
+          <button class="add-btn" id="modalAdd" data-i18n="act.add">Add to cart</button>
+          <button class="sample-btn" id="modalSample" data-i18n="modal.sample">Free sample chapter</button>
+        </div>
+        <p class="modal-meta mono" id="modalMeta"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== Guide finder ===== -->
+<div class="modal" id="finderModal" aria-hidden="true">
+  <div class="modal-card finder-card" role="dialog" aria-modal="true" aria-labelledby="finderTitle">
+    <button class="drawer-close modal-close" id="finderClose" aria-label="Close details" data-i18n-aria="a11y.modalClose">✕</button>
+    <div class="finder-body">
+      <p class="eyebrow" data-i18n="finder.eyebrow">Guide finder</p>
+      <h3 class="modal-title" id="finderTitle" style="margin-top:10px" data-i18n="finder.title">Three questions, one guide</h3>
+      <div id="finderContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Cart drawer ===== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h3 data-i18n="cart.title">Your cart</h3>
+    <button class="drawer-close" id="cartClose" aria-label="Close cart" data-i18n-aria="a11y.cartClose">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span data-i18n="cart.total">Total</span><span class="price" id="cartTotal">$0</span></div>
+    <button class="btn btn-primary" id="checkoutBtn" data-i18n="cart.checkout">Checkout</button>
+    <p class="drawer-note" data-i18n="cart.note">Instant download after payment</p>
+  </div>
+</aside>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6.5 12 9 5 12.5 19 15.5 9 17 12 22 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+/* ================= i18n ================= */
+const I18N = {"en": {"meta.title": "VitaGuide — Plain-language health guides", "meta.desc": "Digital health guides written in plain language and reviewed by clinicians. Instant PDF & EPUB download.", "skip": "Skip to the guides", "nav.lib": "Library", "nav.inside": "Look inside", "nav.how": "How it works", "nav.board": "Review board", "nav.faq": "FAQ", "nav.cart": "Cart", "a11y.cart": "Open cart", "a11y.cartClose": "Close cart", "a11y.menu": "Open menu", "a11y.home": "VitaGuide home", "a11y.lang": "Change language", "a11y.langMenu": "Language", "a11y.modalClose": "Close details", "a11y.details": "View details", "a11y.filter": "Filter guides by topic", "hero.eyebrow": "Digital health guides · PDF &amp; EPUB", "hero.h1": "Understand your <span class=\"ecg-word\">health,<svg viewBox=\"0 0 300 40\" aria-hidden=\"true\" preserveAspectRatio=\"none\"><path class=\"ecg-path\" vector-effect=\"non-scaling-stroke\" pathLength=\"1\" d=\"M2 24 H80 L92 24 L101 13 L110 30 L118 24 H176 L188 24 L196 15 L203 29 L209 24 H298\"/></svg></span><br> one guide at a time.", "hero.lede": "Short, honest guides on the topics your doctor never has time to explain — written in <mark>plain language</mark>, reviewed by clinicians, and yours to keep on any device.", "hero.cta1": "Browse the guides", "hero.cta2": "Find my guide — 30 seconds", "strip.1": "Reviewed by clinicians", "strip.2": "Instant download", "strip.3": "Read on any device", "strip.4": "Free lifetime updates", "strip.5": "30-day guarantee", "lib.eyebrow": "The library", "lib.title": "Guides for the questions<br>you actually have", "chip.all": "All", "chip.health": "Everyday Health", "chip.student": "Student Resources", "chip.nutrition": "Nutrition", "chip.mental": "Mental Health", "chip.fitness": "Fitness", "chip.chronic": "Chronic Conditions", "act.add": "Add to cart", "act.bundle": "Add bundle", "bundle.p": "All nine guides in one download — every category covered, every future edition included.", "bundle.save": "Save $32", "g.bundle.t": "The Complete Library", "cartitem.bundle": "The Complete Library — 9 guides", "inside.eyebrow": "Look inside", "inside.title": "Built to be read,<br>not just downloaded", "inside.sub": "Every guide follows the same promise: no jargon, no scare tactics, no 300-page padding. Just what you need to know, and what to do next.", "inside.p1h": "Plain language, checked twice", "inside.p1": "Written at an accessible reading level, then reviewed by a licensed clinician before publication.", "inside.p2h": "Checklists you can act on", "inside.p2": "Symptom checkers, question lists for your next appointment, and printable one-page summaries.", "inside.p3h": "Updated when guidance changes", "inside.p3": "Medicine moves. When a guide is revised, the new edition lands in your inbox — free, forever.", "spread.tag1": "Stroke, Explained · Ch. 2", "spread.h1": "The four signs that can't wait", "spread.p1": "<mark>Face drooping, arm weakness, speech trouble — it's time to call emergency services.</mark> Minutes matter more than certainty: paramedics would rather come for a false alarm than arrive late.", "spread.note": "Keep this page on the fridge — every second counts. — Ed.", "spread.tag2": "Your 2-minute check", "spread.h2": "Before your next appointment", "spread.c1": "Write down when the symptoms started", "spread.c2": "List every medication, including vitamins", "spread.c3": "Note your last blood pressure reading", "spread.c4": "Bring one question you're afraid to ask", "spread.c5": "Ask who to call if something changes", "how.eyebrow": "How it works", "how.title": "From question to answer<br>in about a minute", "how.n1": "Step 01", "how.h1": "Pick your guide", "how.p1": "Browse by topic or search the question that's on your mind. Every guide shows its length, format, and last review date up front.", "how.n2": "Step 02", "how.h2": "Pay once, download instantly", "how.p2": "Secure checkout, no subscription. Your PDF and EPUB arrive by email and stay in your VitaGuide library.", "how.n3": "Step 03", "how.h3": "Read anywhere, keep forever", "how.p3": "Phone, tablet, e-reader, or printed and stuck to the fridge. Future editions are free — you never buy the same guide twice.", "board.eyebrow": "Our review board", "board.title": "Every guide carries<br>a reviewer's name", "board.sub": "\"Reviewed by clinicians\" means nothing without names. These are ours — each guide lists who reviewed it and when, and no guide ships without a sign-off.", "board.c1": "MD · Internal medicine", "board.b1": "Twelve years in primary care. Reviews our chronic-condition, sleep, and mental-health titles.", "board.c2": "RN · Stroke rehabilitation", "board.b2": "Rehabilitation nurse on a neurology ward. Leads the reviews for stroke, recovery, and fitness guides.", "board.c3": "RD · Registered dietitian", "board.b3": "Dietitian focused on everyday, budget-first nutrition. Reviews our food and student titles.", "board.process": "<b>Written</b> by a health writer <span class=\"arrow\">→</span> <b>checked</b> against national clinical guidance <span class=\"arrow\">→</span> <b>reviewed &amp; signed</b> by a board clinician <span class=\"arrow\">→</span> <b>dated</b>, and revised when guidance changes", "quotes.eyebrow": "From readers", "quotes.title": "Read at kitchen tables,<br>waiting rooms, and 3 a.m.", "quotes.q1": "\"After my dad's stroke I got a folder of hospital leaflets I couldn't face. This guide I read in one evening — and finally understood what the doctors had been telling us.\"", "quotes.w1": "<strong>Marta K.</strong>Bought Stroke, Explained", "quotes.q2": "\"Diagnosed with type 2 in January. The food chapter alone was worth it — no forbidden lists, just how to build a plate I can live with.\"", "quotes.w2": "<strong>Deniz A.</strong>Bought Living Well with Diabetes", "quotes.q3": "\"I've quit smoking four times before. The difference this time was understanding the loop instead of fighting it. Day 112.\"", "quotes.w3": "<strong>Jonas P.</strong>Bought Break the Loop", "faq.eyebrow": "Questions", "faq.title": "Before you ask", "faq.q1": "What exactly do I get when I buy a guide?", "faq.a1": "A download link for the PDF and EPUB versions, sent to your email within a minute of purchase. Both are yours to keep — read them on a phone, tablet, e-reader, or print them out.", "faq.q2": "Is this medical advice?", "faq.a2": "No. Our guides are educational — they help you understand a topic and ask better questions. They never replace your doctor, nurse, or pharmacist, and every guide says so clearly. If you think you're having an emergency, call your local emergency number.", "faq.q3": "How do you keep the guides accurate?", "faq.a3": "Each guide is written with published clinical guidelines as its backbone, reviewed and signed off by a named clinician from our review board, and carries a visible \"last reviewed\" date. When guidance changes, we revise the guide and email you the new edition free of charge.", "faq.q4": "Can I share a guide with my family?", "faq.a4": "Yes — within your household. If you're caring for someone, the guide is meant to be read together. For clinics or organizations that want to distribute copies, write to us for a group license.", "faq.q5": "What if a guide isn't right for me?", "faq.a5": "Email us within 30 days and we'll refund you in full, no questions asked. Health information only helps if it actually helps you.", "cap.title": "Try a chapter on us", "cap.p": "Get the first chapter of Break the Loop free, plus one plain-language health explainer a month. No noise, unsubscribe anytime.", "cap.ph": "you@example.com", "cap.btn": "Get the free chapter", "cap.aria": "Email address", "foot.brand": "A small digital press for plain-language health guides. Founded 2026.", "foot.h1": "Library", "foot.h2": "Company", "foot.h3": "Help", "foot.l1": "Everyday Health", "foot.l2": "Student Resources", "foot.l3": "Nutrition", "foot.l4": "Mental Health", "foot.l5": "Fitness", "foot.l6": "Chronic Conditions", "foot.c1": "About us", "foot.c2": "Our review board", "foot.c3": "Write for us", "foot.c4": "Group licenses", "foot.h3b": "Contact", "foot.h3c": "Refunds", "foot.h3d": "Privacy &amp; terms", "foot.disc": "VitaGuide content is educational and doesn't replace advice from your doctor, nurse, or pharmacist. If you think you're having an emergency, call your local emergency number. If you're in crisis or having thoughts of self-harm, contact a crisis helpline right away.", "cart.title": "Your cart", "cart.empty": "Your cart is empty.<br>Add a guide to get started.", "cart.total": "Total", "cart.checkout": "Checkout", "cart.note": "Instant download after payment", "cart.remove": "Remove", "modal.inside": "What's inside", "modal.sources": "Built on current national clinical guidance — the full reference list is printed inside every guide.", "modal.sample": "Free sample chapter", "modal.revline": "Reviewed by {r} · Last reviewed {d}", "modal.meta": "PDF + EPUB · {p} pages · ±{m} min read · Free lifetime updates", "modal.crisis": "In crisis or having thoughts of self-harm? Contact your local emergency number or a crisis helpline now — this guide is not for emergencies.", "unit.pp": "pp.", "toast.added": "Added — {t}", "toast.bundleDup": "The bundle is already in your cart", "toast.checkout": "Demo checkout — connect a payment provider here", "toast.cartEmpty": "Your cart is empty", "toast.sample": "Sample chapter on its way — check your inbox", "toast.news": "Check your inbox — the free chapter is on its way", "g.habit.label": "Everyday Health · No. 01", "g.habit.t": "Break the Loop", "g.habit.pp": "44 pp.", "g.habit.blurb": "How to change a bad habit for good — the cue–craving–reward cycle, and a 30-day plan that survives bad weeks.", "g.habit.meta": "PDF + EPUB · 44 pages · Reviewed May 2026", "g.habit.cat": "Everyday Health", "g.habit.rev": "A. Osei, MD", "g.habit.date": "May 2026", "g.habit.desc": "A practical guide to how habits are wired — and how to rewire one without relying on willpower alone. Built around a 30-day plan you can restart after a bad week.", "g.habit.toc": ["Why willpower fails (and what works)", "Mapping your cue–craving–reward loop", "Designing the swap, not the ban", "The 30-day plan, week by week"], "g.stroke.label": "Chronic Conditions · No. 02", "g.stroke.t": "Stroke, Explained", "g.stroke.pp": "56 pp.", "g.stroke.blurb": "All about stroke: the warning signs to act on in minutes, what happens in hospital, and what recovery really looks like.", "g.stroke.meta": "PDF + EPUB · 56 pages · Reviewed Jun 2026", "g.stroke.cat": "Chronic Conditions", "g.stroke.rev": "T. Lindqvist, RN", "g.stroke.date": "Jun 2026", "g.stroke.desc": "Everything a patient or family member needs after the word stroke enters the room — from the first hour in hospital to the first year of recovery.", "g.stroke.toc": ["The four warning signs that can't wait", "What happens in the emergency room", "Treatment, explained without jargon", "Rehab: what recovery really looks like", "Preventing a second stroke"], "g.diabetes.label": "Chronic Conditions · No. 03", "g.diabetes.t": "Living Well with Diabetes", "g.diabetes.pp": "62 pp.", "g.diabetes.blurb": "Daily life with type 2 — food without fear, reading your numbers, and the routines that make it manageable.", "g.diabetes.meta": "PDF + EPUB · 62 pages · Reviewed Jun 2026", "g.diabetes.cat": "Chronic Conditions", "g.diabetes.rev": "A. Osei, MD", "g.diabetes.date": "Jun 2026", "g.diabetes.desc": "A calm, judgement-free guide to daily life with type 2 diabetes — what your numbers mean, how food really works, and routines that stick.", "g.diabetes.toc": ["Your diagnosis, decoded", "Reading glucose numbers with confidence", "Food without fear: building your plate", "Movement, medication, and sleep", "Check-ups and complications, honestly"], "g.plate.label": "Nutrition · No. 04", "g.plate.t": "Plate by Plate", "g.plate.pp": "52 pp.", "g.plate.blurb": "Everyday nutrition without the diet noise — reading labels, building a balanced plate, and eating well on a normal budget.", "g.plate.meta": "PDF + EPUB · 52 pages · Reviewed Apr 2026", "g.plate.cat": "Nutrition", "g.plate.rev": "P. Raman, RD", "g.plate.date": "Apr 2026", "g.plate.desc": "Nutrition that survives real life — no forbidden foods, no miracle ingredients. How to read a label in ten seconds and build meals that carry you through the day.", "g.plate.toc": ["What a balanced plate actually is", "Label reading in ten seconds", "Protein, fibre, and staying full", "Eating well on a tight budget"], "g.anxiety.label": "Mental Health · No. 05", "g.anxiety.t": "Understanding Anxiety", "g.anxiety.pp": "48 pp.", "g.anxiety.blurb": "What anxiety does in your body, why it feels so convincing, and evidence-based ways to steady yourself day to day.", "g.anxiety.meta": "PDF + EPUB · 48 pages · Reviewed May 2026", "g.anxiety.cat": "Mental Health", "g.anxiety.rev": "A. Osei, MD", "g.anxiety.date": "May 2026", "g.anxiety.desc": "What anxiety is doing in your body, why the thoughts feel so convincing, and the evidence-based tools — from breathing to behaviour — that turn the volume down.", "g.anxiety.toc": ["The body's alarm system, explained", "Why anxious thoughts feel true", "Tools that calm the system down", "When and how to seek professional help"], "g.fitness.label": "Fitness · No. 06", "g.fitness.t": "Start Where You Are", "g.fitness.pp": "42 pp.", "g.fitness.blurb": "A beginner's plan for getting stronger after years away — no gym required, no punishing schedules, just steady progress.", "g.fitness.meta": "PDF + EPUB · 42 pages · Reviewed Mar 2026", "g.fitness.cat": "Fitness", "g.fitness.rev": "T. Lindqvist, RN", "g.fitness.date": "Mar 2026", "g.fitness.desc": "A no-shame starting plan for getting stronger after years away from exercise — built around ten-minute sessions, zero equipment, and joints that have opinions.", "g.fitness.toc": ["Starting from actually zero", "Ten-minute sessions that count", "Strength without a gym", "Staying consistent past week three"], "g.student.label": "Student Resources · No. 07", "g.student.t": "The Healthy Semester", "g.student.pp": "46 pp.", "g.student.blurb": "Sleep, stress, and real food on a student budget — how to stay well through exam season and everything after it.", "g.student.meta": "PDF + EPUB · 46 pages · Reviewed Feb 2026", "g.student.cat": "Student Resources", "g.student.rev": "P. Raman, RD", "g.student.date": "Feb 2026", "g.student.desc": "How to stay healthy through the busiest years of your life — sleep you can defend, stress you can manage, and real food on a student budget.", "g.student.toc": ["Sleep vs. deadlines: a truce", "Exam stress and your nervous system", "Eating well for less", "Alcohol, caffeine, and honest limits"], "g.sleep.label": "Everyday Health · No. 08", "g.sleep.t": "Sleep, Repaired", "g.sleep.pp": "40 pp.", "g.sleep.blurb": "Why you wake at 3 a.m., what actually helps, and a two-week reset plan that doesn't require a perfect life.", "g.sleep.meta": "PDF + EPUB · 40 pages · Reviewed Apr 2026", "g.sleep.cat": "Everyday Health", "g.sleep.rev": "A. Osei, MD", "g.sleep.date": "Apr 2026", "g.sleep.desc": "Why your sleep broke and how to repair it — a two-week reset that works around shift work, small children, and racing minds.", "g.sleep.toc": ["Why you wake at 3 a.m.", "The two-week reset plan", "Caffeine, alcohol, and screens, honestly", "When to talk to a doctor"], "g.bp.label": "Chronic Conditions · No. 09", "g.bp.t": "Blood Pressure Basics", "g.bp.pp": "38 pp.", "g.bp.blurb": "What the two numbers mean, how to measure at home properly, and the changes with the biggest payoff.", "g.bp.meta": "PDF + EPUB · 38 pages · Reviewed May 2026", "g.bp.cat": "Chronic Conditions", "g.bp.rev": "A. Osei, MD", "g.bp.date": "May 2026", "g.bp.desc": "The two numbers, decoded — how to measure correctly at home, what actually moves the needle, and how to talk to your doctor about results.", "g.bp.toc": ["Systolic and diastolic, in plain words", "Measuring at home, properly", "The changes with the biggest payoff", "Medication questions worth asking"], "preview.h": "Read a preview", "preview.title": "Keep reading", "preview.sub": "You're reading a free preview. Unlock the full guide to get the rest — plus every checklist and the complete plan.", "preview.btn": "Unlock full guide — {price}", "g.habit.preview": ["Think about the last time you reached for a snack you didn't plan to eat. Maybe it was mid-afternoon; maybe it was standing at the kitchen counter at 9 p.m. You probably weren't even hungry. That's the first thing to understand about a bad eating habit: most of the time, it has nothing to do with hunger.", "Every habit runs on the same three-part loop — a cue, a routine, and a reward. The cue is the trigger: the time of day, the stress, the open cupboard. The routine is the thing you do: tearing open the packet. The reward is what your brain is actually chasing — not the food itself, but the small hit of relief, comfort, or distraction that comes with it.", "Once you can see your own loop clearly, you stop fighting the food and start working on the part that actually drives it. And that single shift changes everything about how you…"], "finder.eyebrow": "Guide finder", "finder.title": "Three questions, one guide", "finder.banner": "Not sure where to start?", "finder.bannerSub": "Answer three quick questions and we'll point you to the right guide.", "finder.bannerBtn": "Find my guide", "finder.stepOf": "Question {n} of 3", "finder.q1": "What brought you here today?", "finder.q1a": "A diagnosis — mine or someone close to me", "finder.q1b": "A habit I want to change", "finder.q1c": "Stress, worry, or poor sleep", "finder.q1d": "I want to eat or move better", "finder.q2": "Right now, I mostly need…", "finder.q2a": "To understand what's happening", "finder.q2b": "A concrete, day-by-day plan", "finder.q2c": "Help staying on track over time", "finder.q3": "Which sounds most like you?", "finder.q3a": "I'm managing a condition", "finder.q3b": "I'm a student", "finder.q3c": "Busy everyday life", "finder.q3d": "I'm supporting someone else", "finder.match": "Best match", "finder.view": "Open the guide", "finder.restart": "Start over", "finder.all": "Or browse all guides", "finder.bundleLine": "Want everything? Get all nine — {price}", "finder.addBundle": "Add bundle", "finder.back": "Back", "toast.dupItem": "Already in your cart", "toast.inBundle": "Already included in The Complete Library in your cart", "a11y.themeDark": "Switch to dark mode", "a11y.themeLight": "Switch to light mode"}, "nb": {"meta.title": "VitaGuide — Helseguider i klarspråk", "meta.desc": "Digitale helseguider skrevet i klarspråk og gjennomgått av klinikere. Umiddelbar nedlasting av PDF og EPUB.", "skip": "Hopp til guidene", "nav.lib": "Bibliotek", "nav.inside": "Se inni", "nav.how": "Slik fungerer det", "nav.board": "Fagpanel", "nav.faq": "Spørsmål", "nav.cart": "Kurv", "a11y.cart": "Åpne handlekurven", "a11y.cartClose": "Lukk handlekurven", "a11y.menu": "Åpne menyen", "a11y.home": "VitaGuide hjem", "a11y.lang": "Bytt språk", "a11y.langMenu": "Språk", "a11y.modalClose": "Lukk detaljer", "a11y.details": "Se detaljer", "a11y.filter": "Filtrer guider etter tema", "hero.eyebrow": "Digitale helseguider · PDF og EPUB", "hero.h1": "Forstå <span class=\"ecg-word\">helsen din,<svg viewBox=\"0 0 300 40\" aria-hidden=\"true\" preserveAspectRatio=\"none\"><path class=\"ecg-path\" vector-effect=\"non-scaling-stroke\" pathLength=\"1\" d=\"M2 24 H80 L92 24 L101 13 L110 30 L118 24 H176 L188 24 L196 15 L203 29 L209 24 H298\"/></svg></span><br> én guide om gangen.", "hero.lede": "Korte, ærlige guider om temaene legen aldri rekker å forklare — skrevet i <mark>klarspråk</mark>, gjennomgått av klinikere, og dine å beholde på alle enheter.", "hero.cta1": "Se guidene", "hero.cta2": "Finn guiden min — 30 sekunder", "strip.1": "Gjennomgått av klinikere", "strip.2": "Umiddelbar nedlasting", "strip.3": "Les på alle enheter", "strip.4": "Gratis oppdateringer livet ut", "strip.5": "30 dagers garanti", "lib.eyebrow": "Biblioteket", "lib.title": "Guider for spørsmålene<br>du faktisk har", "chip.all": "Alle", "chip.health": "Hverdagshelse", "chip.student": "Studentressurser", "chip.nutrition": "Ernæring", "chip.mental": "Psykisk helse", "chip.fitness": "Trening", "chip.chronic": "Kroniske sykdommer", "act.add": "Legg i kurv", "act.bundle": "Legg til pakken", "bundle.p": "Alle ni guidene i én nedlasting — alle kategorier dekket, alle fremtidige utgaver inkludert.", "bundle.save": "Spar 342 kr", "g.bundle.t": "Hele biblioteket", "cartitem.bundle": "Hele biblioteket — 9 guider", "inside.eyebrow": "Se inni", "inside.title": "Laget for å bli lest,<br>ikke bare lastet ned", "inside.sub": "Hver guide følger det samme løftet: ingen fagsjargong, ingen skremselstaktikk, ingen 300 siders utfylling. Bare det du trenger å vite — og hva du gjør videre.", "inside.p1h": "Klarspråk, sjekket to ganger", "inside.p1": "Skrevet på et lettlest nivå, deretter gjennomgått av autorisert helsepersonell før publisering.", "inside.p2h": "Sjekklister du kan bruke", "inside.p2": "Symptomsjekker, spørsmålslister til neste legetime, og utskriftsvennlige énsiders sammendrag.", "inside.p3h": "Oppdatert når rådene endres", "inside.p3": "Medisinen går videre. Når en guide revideres, lander den nye utgaven i innboksen din — gratis, for alltid.", "spread.tag1": "Hjerneslag, forklart · Kap. 2", "spread.h1": "De fire tegnene som ikke kan vente", "spread.p1": "<mark>Ansiktet henger, armen svikter, talen snubler — ring 113 nå.</mark> Minutter betyr mer enn sikkerhet: ambulansepersonell rykker heller ut til falsk alarm enn å komme for sent.", "spread.note": "Heng denne siden på kjøleskapet — hvert sekund teller. — Red.", "spread.tag2": "Din 2-minutters sjekk", "spread.h2": "Før neste legetime", "spread.c1": "Skriv ned når symptomene startet", "spread.c2": "List opp alle medisiner, også vitaminer", "spread.c3": "Noter siste blodtrykksmåling", "spread.c4": "Ta med ett spørsmål du gruer deg til å stille", "spread.c5": "Spør hvem du kontakter hvis noe endrer seg", "how.eyebrow": "Slik fungerer det", "how.title": "Fra spørsmål til svar<br>på omtrent ett minutt", "how.n1": "Steg 01", "how.h1": "Velg guiden din", "how.p1": "Bla etter tema eller søk på spørsmålet du går og tenker på. Hver guide viser lengde, format og siste gjennomgangsdato.", "how.n2": "Steg 02", "how.h2": "Betal én gang, last ned med det samme", "how.p2": "Trygg betaling, ingen abonnement. PDF og EPUB kommer på e-post og blir liggende i biblioteket ditt.", "how.n3": "Steg 03", "how.h3": "Les hvor som helst, behold for alltid", "how.p3": "Mobil, nettbrett, lesebrett — eller på papir på kjøleskapet. Fremtidige utgaver er gratis; du kjøper aldri samme guide to ganger.", "board.eyebrow": "Vårt fagpanel", "board.title": "Hver guide bærer<br>navnet til en fagperson", "board.sub": "«Gjennomgått av klinikere» betyr ingenting uten navn. Dette er våre — hver guide oppgir hvem som har gjennomgått den og når, og ingen guide publiseres uten godkjenning.", "board.c1": "Lege · Indremedisin", "board.b1": "Tolv år i allmennpraksis. Gjennomgår titlene våre om kroniske sykdommer, søvn og psykisk helse.", "board.c2": "Sykepleier · Slagrehabilitering", "board.b2": "Rehabiliteringssykepleier på nevrologisk avdeling. Leder gjennomgangen av guider om hjerneslag, bedring og trening.", "board.c3": "Klinisk ernæringsfysiolog", "board.b3": "Ernæringsfysiolog med fokus på hverdagslig, budsjettvennlig kost. Gjennomgår mat- og studenttitlene våre.", "board.process": "<b>Skrevet</b> av en helseskribent <span class=\"arrow\">→</span> <b>sjekket</b> mot nasjonale faglige retningslinjer <span class=\"arrow\">→</span> <b>gjennomgått og signert</b> av en kliniker i panelet <span class=\"arrow\">→</span> <b>datert</b>, og revidert når rådene endres", "quotes.eyebrow": "Fra leserne", "quotes.title": "Leses ved kjøkkenbord,<br>på venterom og klokka tre om natten", "quotes.q1": "«Etter at pappa fikk slag, satt jeg igjen med en perm full av brosjyrer jeg ikke orket å åpne. Denne guiden leste jeg på én kveld — og forsto endelig hva legene hadde prøvd å fortelle oss.»", "quotes.w1": "<strong>Marta K.</strong>Kjøpte Hjerneslag, forklart", "quotes.q2": "«Fikk diagnosen type 2 i januar. Matkapitlet alene var verdt det — ingen forbudslister, bare hvordan jeg setter sammen en tallerken jeg kan leve med.»", "quotes.w2": "<strong>Deniz A.</strong>Kjøpte Å leve godt med diabetes", "quotes.q3": "«Jeg har sluttet å røyke fire ganger før. Forskjellen denne gangen var å forstå sløyfen i stedet for å kjempe mot den. Dag 112.»", "quotes.w3": "<strong>Jonas P.</strong>Kjøpte Bryt vanen", "faq.eyebrow": "Spørsmål", "faq.title": "Før du spør", "faq.q1": "Hva får jeg når jeg kjøper en guide?", "faq.a1": "En nedlastingslenke for PDF- og EPUB-versjonen, sendt til e-posten din innen ett minutt etter kjøp. Begge er dine å beholde — les dem på mobil, nettbrett eller lesebrett, eller skriv dem ut.", "faq.q2": "Er dette medisinske råd?", "faq.a2": "Nei. Guidene våre er pedagogiske — de hjelper deg å forstå et tema og stille bedre spørsmål. De erstatter aldri lege, sykepleier eller farmasøyt, og hver guide sier det tydelig. Tror du det er akutt, ring 113.", "faq.q3": "Hvordan holder dere guidene oppdaterte?", "faq.a3": "Hver guide er skrevet med publiserte faglige retningslinjer som ryggrad, gjennomgått og signert av en navngitt kliniker fra fagpanelet vårt, og har en synlig «sist gjennomgått»-dato. Når rådene endres, reviderer vi guiden og sender deg den nye utgaven gratis.", "faq.q4": "Kan jeg dele en guide med familien?", "faq.a4": "Ja — innenfor husstanden din. Er du pårørende, er guiden ment å leses sammen. Klinikker eller organisasjoner som vil dele kopier, kan kontakte oss for gruppelisens.", "faq.q5": "Hva om en guide ikke passer for meg?", "faq.a5": "Send oss en e-post innen 30 dager, så refunderer vi hele beløpet uten spørsmål. Helseinformasjon hjelper bare hvis den faktisk hjelper deg.", "cap.title": "Prøv et kapittel på oss", "cap.p": "Få første kapittel av Bryt vanen gratis, pluss én klarspråklig helseforklaring i måneden. Ingen støy, meld deg av når du vil.", "cap.ph": "du@eksempel.no", "cap.btn": "Få gratiskapitlet", "cap.aria": "E-postadresse", "foot.brand": "Et lite digitalt forlag for helseguider i klarspråk. Grunnlagt 2026.", "foot.h1": "Bibliotek", "foot.h2": "Om oss", "foot.h3": "Hjelp", "foot.l1": "Hverdagshelse", "foot.l2": "Studentressurser", "foot.l3": "Ernæring", "foot.l4": "Psykisk helse", "foot.l5": "Trening", "foot.l6": "Kroniske sykdommer", "foot.c1": "Om oss", "foot.c2": "Fagpanelet vårt", "foot.c3": "Skriv for oss", "foot.c4": "Gruppelisenser", "foot.h3b": "Kontakt", "foot.h3c": "Refusjon", "foot.h3d": "Personvern og vilkår", "foot.disc": "Innholdet fra VitaGuide er pedagogisk og erstatter ikke råd fra lege, sykepleier eller farmasøyt. Tror du det er akutt, ring 113. Er du i krise eller har tanker om å skade deg selv, kontakt en hjelpetelefon med en gang.", "cart.title": "Handlekurven din", "cart.empty": "Handlekurven er tom.<br>Legg til en guide for å komme i gang.", "cart.total": "Totalt", "cart.checkout": "Til kassen", "cart.note": "Umiddelbar nedlasting etter betaling", "cart.remove": "Fjern", "modal.inside": "Dette finner du inni", "modal.sources": "Bygger på gjeldende nasjonale faglige retningslinjer — full referanseliste er trykket i hver guide.", "modal.sample": "Gratis prøvekapittel", "modal.revline": "Gjennomgått av {r} · Sist gjennomgått {d}", "modal.meta": "PDF + EPUB · {p} sider · ±{m} min lesetid · Gratis oppdateringer livet ut", "modal.crisis": "I krise eller har tanker om å skade deg selv? Ring 113 eller en hjelpetelefon nå — denne guiden er ikke for akutte situasjoner.", "unit.pp": "s.", "toast.added": "Lagt til — {t}", "toast.bundleDup": "Pakken ligger allerede i kurven", "toast.checkout": "Demokasse — koble til en betalingsleverandør her", "toast.cartEmpty": "Handlekurven er tom", "toast.sample": "Prøvekapitlet er på vei — sjekk innboksen", "toast.news": "Sjekk innboksen — gratiskapitlet er på vei", "g.habit.label": "Hverdagshelse · Nr. 01", "g.habit.t": "Bryt vanen", "g.habit.pp": "44 s.", "g.habit.blurb": "Slik endrer du en dårlig vane for godt — signal–lyst–belønning-sløyfen, og en 30-dagersplan som tåler dårlige uker.", "g.habit.meta": "PDF + EPUB · 44 sider · Gjennomgått mai 2026", "g.habit.cat": "Hverdagshelse", "g.habit.rev": "A. Osei, lege", "g.habit.date": "mai 2026", "g.habit.desc": "En praktisk guide til hvordan vaner er koblet — og hvordan du kobler om én uten å stole på viljestyrke alene. Bygget rundt en 30-dagersplan du kan starte på nytt etter en dårlig uke.", "g.habit.toc": ["Hvorfor viljestyrke svikter (og hva som virker)", "Kartlegg din signal–lyst–belønning-sløyfe", "Design byttet, ikke forbudet", "30-dagersplanen, uke for uke"], "g.stroke.label": "Kroniske sykdommer · Nr. 02", "g.stroke.t": "Hjerneslag, forklart", "g.stroke.pp": "56 s.", "g.stroke.blurb": "Alt om hjerneslag: faresignalene du må handle på i løpet av minutter, hva som skjer på sykehuset, og hvordan bedring faktisk ser ut.", "g.stroke.meta": "PDF + EPUB · 56 sider · Gjennomgått juni 2026", "g.stroke.cat": "Kroniske sykdommer", "g.stroke.rev": "T. Lindqvist, sykepleier", "g.stroke.date": "juni 2026", "g.stroke.desc": "Alt en pasient eller pårørende trenger etter at ordet hjerneslag kommer inn i rommet — fra den første timen på sykehuset til det første året med rehabilitering.", "g.stroke.toc": ["De fire faresignalene som ikke kan vente", "Hva som skjer på akuttmottaket", "Behandling, forklart uten fagsjargong", "Rehabilitering: slik ser bedring faktisk ut", "Å forebygge et nytt slag"], "g.diabetes.label": "Kroniske sykdommer · Nr. 03", "g.diabetes.t": "Å leve godt med diabetes", "g.diabetes.pp": "62 s.", "g.diabetes.blurb": "Hverdagen med type 2 — mat uten frykt, forstå tallene dine, og rutinene som gjør det håndterbart.", "g.diabetes.meta": "PDF + EPUB · 62 sider · Gjennomgått juni 2026", "g.diabetes.cat": "Kroniske sykdommer", "g.diabetes.rev": "A. Osei, lege", "g.diabetes.date": "juni 2026", "g.diabetes.desc": "En rolig og fordomsfri guide til hverdagen med diabetes type 2 — hva tallene dine betyr, hvordan mat egentlig virker, og rutiner som varer.", "g.diabetes.toc": ["Diagnosen din, avkodet", "Les blodsukkertallene med trygghet", "Mat uten frykt: slik bygger du tallerkenen", "Bevegelse, medisiner og søvn", "Kontroller og komplikasjoner, ærlig talt"], "g.plate.label": "Ernæring · Nr. 04", "g.plate.t": "Tallerken for tallerken", "g.plate.pp": "52 s.", "g.plate.blurb": "Hverdagsernæring uten støy fra dietter — les etiketter på ti sekunder og sett sammen måltider på et vanlig budsjett.", "g.plate.meta": "PDF + EPUB · 52 sider · Gjennomgått april 2026", "g.plate.cat": "Ernæring", "g.plate.rev": "P. Raman, ernæringsfysiolog", "g.plate.date": "april 2026", "g.plate.desc": "Ernæring som overlever hverdagen — ingen forbudt mat, ingen mirakelingredienser. Slik leser du en etikett på ti sekunder og bygger måltider som bærer deg gjennom dagen.", "g.plate.toc": ["Hva en balansert tallerken faktisk er", "Etikettlesing på ti sekunder", "Protein, fiber og metthet", "Spis godt på stramt budsjett"], "g.anxiety.label": "Psykisk helse · Nr. 05", "g.anxiety.t": "Å forstå angst", "g.anxiety.pp": "48 s.", "g.anxiety.blurb": "Hva angst gjør i kroppen din, hvorfor tankene føles så overbevisende, og kunnskapsbaserte verktøy som demper støyen.", "g.anxiety.meta": "PDF + EPUB · 48 sider · Gjennomgått mai 2026", "g.anxiety.cat": "Psykisk helse", "g.anxiety.rev": "A. Osei, lege", "g.anxiety.date": "mai 2026", "g.anxiety.desc": "Hva angst gjør i kroppen din, hvorfor tankene føles så overbevisende, og kunnskapsbaserte verktøy — fra pust til atferd — som skrur ned volumet.", "g.anxiety.toc": ["Kroppens alarmsystem, forklart", "Hvorfor engstelige tanker føles sanne", "Verktøy som roer systemet ned", "Når og hvordan du søker profesjonell hjelp"], "g.fitness.label": "Trening · Nr. 06", "g.fitness.t": "Start der du er", "g.fitness.pp": "42 s.", "g.fitness.blurb": "En nybegynnerplan for å bli sterkere etter år uten trening — ingen treningssenter, ingen brutale opplegg, bare jevn fremgang.", "g.fitness.meta": "PDF + EPUB · 42 sider · Gjennomgått mars 2026", "g.fitness.cat": "Trening", "g.fitness.rev": "T. Lindqvist, sykepleier", "g.fitness.date": "mars 2026", "g.fitness.desc": "En skamfri startplan for å bli sterkere etter år uten trening — bygget rundt ti-minutters økter, null utstyr og ledd som har egne meninger.", "g.fitness.toc": ["Å starte fra faktisk null", "Ti-minutters økter som teller", "Styrke uten treningssenter", "Hold det gående forbi uke tre"], "g.student.label": "Studentressurser · Nr. 07", "g.student.t": "Det friske semesteret", "g.student.pp": "46 s.", "g.student.blurb": "Søvn, stress og ordentlig mat på studentbudsjett — hvordan holde deg frisk gjennom eksamenstiden og alt etterpå.", "g.student.meta": "PDF + EPUB · 46 sider · Gjennomgått februar 2026", "g.student.cat": "Studentressurser", "g.student.rev": "P. Raman, ernæringsfysiolog", "g.student.date": "februar 2026", "g.student.desc": "Slik holder du deg frisk gjennom de travleste årene i livet — søvn du kan forsvare, stress du kan håndtere, og ordentlig mat på studentbudsjett.", "g.student.toc": ["Søvn mot frister: en våpenhvile", "Eksamensstress og nervesystemet ditt", "Spis godt for mindre", "Alkohol, koffein og ærlige grenser"], "g.sleep.label": "Hverdagshelse · Nr. 08", "g.sleep.t": "Søvnen, reparert", "g.sleep.pp": "40 s.", "g.sleep.blurb": "Hvorfor du våkner klokka tre om natten, hva som faktisk hjelper, og en to-ukers plan som ikke krever et perfekt liv.", "g.sleep.meta": "PDF + EPUB · 40 sider · Gjennomgått april 2026", "g.sleep.cat": "Hverdagshelse", "g.sleep.rev": "A. Osei, lege", "g.sleep.date": "april 2026", "g.sleep.desc": "Hvorfor søvnen din røk og hvordan du reparerer den — en to-ukers tilbakestilling som fungerer rundt skiftarbeid, små barn og tanker som løper.", "g.sleep.toc": ["Hvorfor du våkner klokka tre", "To-ukersplanen", "Koffein, alkohol og skjermer, ærlig talt", "Når du bør snakke med lege"], "g.bp.label": "Kroniske sykdommer · Nr. 09", "g.bp.t": "Blodtrykkets ABC", "g.bp.pp": "38 s.", "g.bp.blurb": "Hva de to tallene betyr, hvordan du måler riktig hjemme, og endringene som gir størst effekt.", "g.bp.meta": "PDF + EPUB · 38 sider · Gjennomgått mai 2026", "g.bp.cat": "Kroniske sykdommer", "g.bp.rev": "A. Osei, lege", "g.bp.date": "mai 2026", "g.bp.desc": "De to tallene, avkodet — hvordan du måler riktig hjemme, hva som faktisk flytter nålen, og hvordan du snakker med legen om resultatene.", "g.bp.toc": ["Systolisk og diastolisk, på godt norsk", "Mål riktig hjemme", "Endringene med størst effekt", "Medisinspørsmål verdt å stille"], "preview.h": "Les en smakebit", "preview.title": "Fortsett å lese", "preview.sub": "Dette er en gratis smakebit. Lås opp hele guiden for å lese resten — med alle sjekklister og hele planen.", "preview.btn": "Lås opp hele guiden — {price}", "g.habit.preview": ["Tenk på forrige gang du tok en snack du ikke hadde planlagt å spise. Kanskje var det midt på ettermiddagen; kanskje sto du ved kjøkkenbenken klokka ni om kvelden. Sannsynligvis var du ikke engang sulten. Det er det første du må forstå om en dårlig spisevane: som oftest har den ingenting med sult å gjøre.", "Enhver vane går på den samme tredelte sløyfen — et signal, en rutine og en belønning. Signalet er utløseren: tidspunktet på dagen, stresset, det åpne skapet. Rutinen er det du gjør: å rive opp posen. Belønningen er det hjernen egentlig jager — ikke maten i seg selv, men den lille følelsen av lettelse, trøst eller avledning som følger med.", "Når du ser din egen sløyfe tydelig, slutter du å kjempe mot maten og begynner å jobbe med den delen som faktisk driver den. Og akkurat det ene skiftet endrer alt ved måten du…"], "finder.eyebrow": "Guidefinner", "finder.title": "Tre spørsmål, én guide", "finder.banner": "Usikker på hvor du skal begynne?", "finder.bannerSub": "Svar på tre raske spørsmål, så peker vi deg til riktig guide.", "finder.bannerBtn": "Finn guiden min", "finder.stepOf": "Spørsmål {n} av 3", "finder.q1": "Hva førte deg hit i dag?", "finder.q1a": "En diagnose — min egen eller hos noen nær meg", "finder.q1b": "En vane jeg vil endre", "finder.q1c": "Stress, uro eller dårlig søvn", "finder.q1d": "Jeg vil spise eller bevege meg bedre", "finder.q2": "Akkurat nå trenger jeg mest…", "finder.q2a": "Å forstå hva som skjer", "finder.q2b": "En konkret plan, dag for dag", "finder.q2c": "Hjelp til å holde kursen over tid", "finder.q3": "Hva ligner mest på deg?", "finder.q3a": "Jeg lever med en diagnose", "finder.q3b": "Jeg er student", "finder.q3c": "En travel hverdag", "finder.q3d": "Jeg støtter noen andre", "finder.match": "Beste treff", "finder.view": "Åpne guiden", "finder.restart": "Start på nytt", "finder.all": "Eller se alle guidene", "finder.bundleLine": "Vil du ha alt? Få alle ni — {price}", "finder.addBundle": "Legg til pakken", "finder.back": "Tilbake", "toast.dupItem": "Ligger allerede i kurven", "toast.inBundle": "Allerede inkludert i Hele biblioteket i kurven", "a11y.themeDark": "Bytt til mørk modus", "a11y.themeLight": "Bytt til lys modus"}};
+const FLAGS = {en:`<svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 60 30M60 0 0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>`, nb:`<svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#BA0C2F"/><path d="M8 0v16M0 8h22" stroke="#fff" stroke-width="4"/><path d="M8 0v16M0 8h22" stroke="#00205B" stroke-width="2"/></svg>`};
+const PRICES = {
+  en:{habit:9,stroke:12,diabetes:12,plate:11,anxiety:11,fitness:9,student:9,sleep:9,bp:9,bundle:59,bundleWas:91},
+  nb:{habit:99,stroke:129,diabetes:129,plate:119,anxiety:119,fitness:99,student:99,sleep:99,bp:99,bundle:649,bundleWas:991}
+};
+let LANG = new URLSearchParams(location.search).get("lang")==="nb" ? "nb" : "en";
+const T = k => (I18N[LANG] && I18N[LANG][k]) ?? I18N.en[k];
+const fmt = v => new Intl.NumberFormat(LANG==="nb"?"nb-NO":"en-US",{style:"currency",currency:LANG==="nb"?"NOK":"USD",maximumFractionDigits:0}).format(v);
+
+/* ---------- Catalog (visual + numeric data) ---------- */
+const ICONS = {
+  loop:'<path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><polyline points="20.5 2.5 20.5 6.5 16.5 6.5"/>',
+  bolt:'<path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10.5H12l1-8.5z"/>',
+  drop:'<path d="M12 2.8s6.4 6.6 6.4 11a6.4 6.4 0 0 1-12.8 0c0-4.4 6.4-11 6.4-11z"/>',
+  apple:'<path d="M15.3 6.2c2.7 0 4.7 2.4 4.7 5.5 0 4.3-2.9 8.5-5.2 8.5-.9 0-1.6-.6-2.8-.6s-1.9.6-2.8.6C6.9 20.2 4 16 4 11.7c0-3.1 2-5.5 4.7-5.5 1.3 0 2.2.7 3.3.7s2-.7 3.3-.7z"/><path d="M12 6.4C12 4.6 13.3 3 15 2.8"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
+  bell:'<path d="M6.7 7.5v9M17.3 7.5v9M3.5 9.5v5M20.5 9.5v5M6.7 12h10.6"/>',
+  cap:'<path d="M12 4 2.5 8.7 12 13.4l9.5-4.7L12 4z"/><path d="M6.3 11v4.1c0 1.5 2.6 2.9 5.7 2.9s5.7-1.4 5.7-2.9V11"/><path d="M21.5 8.7v4.8"/>',
+  moon:'<path d="M20.5 14A8.5 8.5 0 1 1 10 3.5a7 7 0 0 0 10.5 10.5z"/>',
+  gauge:'<path d="M4.5 15.5a8 8 0 1 1 15 0"/><line x1="12" y1="15.5" x2="16.2" y2="10.2"/><circle cx="12" cy="15.5" r="1.3"/>'
+};
+const GUIDES = {
+  habit:{bg:"#E5EBF3",fold:"#c8d3e4",icon:"loop",pages:44,mins:35},
+  stroke:{bg:"#F6E2DC",fold:"#e6c4ba",icon:"bolt",pages:56,mins:45},
+  diabetes:{bg:"#E0EDE2",fold:"#c3d9c7",icon:"drop",pages:62,mins:50},
+  plate:{bg:"#EFF0D5",fold:"#dadfa9",icon:"apple",pages:52,mins:40},
+  anxiety:{bg:"#DCEDF0",fold:"#b9d8dd",icon:"sun",pages:48,mins:40,crisis:true},
+  fitness:{bg:"#FBE9D2",fold:"#ecd3ab",icon:"bell",pages:42,mins:30},
+  student:{bg:"#F2EAD8",fold:"#e2d5b8",icon:"cap",pages:46,mins:35},
+  sleep:{bg:"#E9E3F2",fold:"#d2c8e3",icon:"moon",pages:40,mins:30},
+  bp:{bg:"#ECECE7",fold:"#d6d6cc",icon:"gauge",pages:38,mins:30}
+};
+const cart = [];
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vt = fn => (document.startViewTransition && !REDUCE) ? document.startViewTransition(fn) : (fn(), null);
+
+/* ---------- Elements ---------- */
+const $ = id => document.getElementById(id);
+const drawer = $("drawer"), overlay = $("overlay"),
+      cartCount = $("cartCount"), drawerItems = $("drawerItems"),
+      cartTotal = $("cartTotal"), toast = $("toast"), toastMsg = $("toastMsg");
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(msg){
+  toastMsg.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove("show"), 2400);
+}
+
+/* ---------- Cart ---------- */
+const itemTitle = id => id==="bundle" ? T("cartitem.bundle") : T("g."+id+".t");
+function renderCart(){
+  cartCount.textContent = cart.length;
+  cartCount.classList.toggle("show", cart.length > 0);
+  const total = cart.reduce((s,id)=>s + PRICES[LANG][id], 0);
+  cartTotal.textContent = fmt(total);
+  if(cart.length === 0){
+    drawerItems.innerHTML = `
+      <div class="drawer-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14"/></svg>
+        ${T("cart.empty")}
+      </div>`;
+    return;
+  }
+  drawerItems.innerHTML = cart.map((id,i)=>{
+    const bg = id==="bundle" ? "#F6C64B" : GUIDES[id].bg;
+    return `
+      <div class="cart-item">
+        <span class="cart-thumb" style="background:${bg}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h14"/></svg>
+        </span>
+        <span class="cart-item-info">
+          <strong>${itemTitle(id)}</strong>
+          <span>PDF + EPUB · ${fmt(PRICES[LANG][id])}</span>
+        </span>
+        <button class="cart-remove" data-index="${i}">${T("cart.remove")}</button>
+      </div>`;
+  }).join("");
+}
+
+function addToCart(id){
+  if(id !== "bundle" && cart.includes("bundle")){ showToast(T("toast.inBundle")); return; }
+  if(cart.includes(id)){ showToast(id === "bundle" ? T("toast.bundleDup") : T("toast.dupItem")); return; }
+  cart.push(id);
+  renderCart();
+  showToast(T("toast.added").replace("{t}", itemTitle(id)));
+}
+document.querySelectorAll(".add-btn:not(#modalAdd)").forEach(btn=>{
+  btn.addEventListener("click", ()=>addToCart(btn.dataset.id));
+});
+drawerItems.addEventListener("click", e=>{
+  const rm = e.target.closest(".cart-remove");
+  if(!rm) return;
+  cart.splice(+rm.dataset.index, 1);
+  renderCart();
+});
+
+const inertTargets = ["header.nav","main","footer"].map(s=>document.querySelector(s)).filter(Boolean);
+let overlayCount = 0;
+function bgInert(on){
+  overlayCount = Math.max(0, overlayCount + (on ? 1 : -1));
+  const inert = overlayCount > 0;
+  inertTargets.forEach(el=>{ if(inert) el.setAttribute("inert",""); else el.removeAttribute("inert"); });
+}
+function openCart(){ drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden","false"); drawer.removeAttribute("inert"); bgInert(true); }
+function closeCart(){
+  if(!drawer.classList.contains("open")) return;
+  drawer.classList.remove("open"); overlay.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); drawer.setAttribute("inert","");
+  bgInert(false);
+}
+drawer.setAttribute("inert","");
+$("cartOpen").addEventListener("click", openCart);
+$("cartClose").addEventListener("click", closeCart);
+overlay.addEventListener("click", ()=>{ closeCart(); });
+$("checkoutBtn").addEventListener("click", ()=>{
+  if(!cart.length){ showToast(T("toast.cartEmpty")); return; }
+  openGumroad();
+});
+function openGumroad(){
+  const links = {habit:"break-the-loop",stroke:"stroke-explained",diabetes:"living-diabetes",plate:"plate-by-plate",anxiety:"understanding-anxiety",fitness:"start-where-you-are",student:"healthy-semester",sleep:"sleep-repaired",bp:"blood-pressure"};
+  const html = `<div style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:200" onclick="if(event.target===this) this.remove()"><div style="background:var(--paper);border-radius:16px;padding:30px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto"><h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:10px;color:var(--ink)">Complete your purchase</h3><p style="color:var(--ink-soft);margin-bottom:20px;font-size:.95rem">You're buying: <strong>${cart.map(id=>itemTitle(id)).join(", ")}</strong></p><div style="background:var(--gauze);padding:16px;border-radius:12px;margin-bottom:16px;text-align:center;color:var(--ink-soft);font-size:.85rem">Gumroad handles secure payment. Guides download instantly.</div><div style="display:flex;flex-direction:column;gap:10px">${cart.map(id=>`<a href="https://marioy83.gumroad.com/l/${links[id]}" target="_blank" style="padding:12px;background:var(--pulse-deep);color:white;border-radius:8px;text-align:center;text-decoration:none;font-weight:600">Buy ${itemTitle(id)}</a>`).join("")}</div></div></div>`;
+  document.body.insertAdjacentHTML('beforeend', html);
+}
+
+/* ---------- Topic filter ---------- */
+const chips = document.querySelectorAll(".chip");
+chips.forEach(chip=>{
+  chip.addEventListener("click", ()=>{
+    chips.forEach(c=>c.classList.remove("active"));
+    chip.classList.add("active");
+    const topic = chip.dataset.topic;
+    vt(()=>{
+      document.querySelectorAll("#guideGrid .guide").forEach(card=>{
+        card.classList.toggle("hide", topic !== "all" && card.dataset.topic !== topic);
+      });
+    });
+  });
+});
+
+/* ---------- Nav ---------- */
+const nav = $("nav");
+addEventListener("scroll", ()=>nav.classList.toggle("scrolled", scrollY > 8), {passive:true});
+const menuBtn = $("menuBtn"), mobileMenu = $("mobileMenu");
+menuBtn.addEventListener("click", ()=>{
+  const open = mobileMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+mobileMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>{
+  mobileMenu.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded","false");
+}));
+
+/* ---------- Capture form ---------- */
+$("captureForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  showToast(T("toast.news"));
+  e.target.reset();
+});
+
+/* ---------- Guide detail modal ---------- */
+const modal = $("guideModal"), modalCard = modal.querySelector(".modal-card");
+let lastFocus = null, modalId = null;
+modal.setAttribute("inert","");
+
+function fillModal(id){
+  const g = GUIDES[id];
+  $("modalCover").innerHTML = `
+    <div class="cover" style="--cover-bg:${g.bg};--cover-fold:${g.fold}">
+      <span class="cover-topic">${T("g."+id+".cat")}</span>
+      <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon]}</svg></span>
+      <span class="cover-title">${T("g."+id+".t")}</span>
+      <span class="cover-imprint"><span>VitaGuide</span><span>${g.pages} ${T("unit.pp")}</span></span>
+    </div>`;
+  $("modalCat").textContent = T("g."+id+".cat");
+  $("modalTitle").textContent = T("g."+id+".t");
+  $("modalDesc").textContent = T("g."+id+".desc");
+  $("modalReviewText").textContent = T("modal.revline").replace("{r}", T("g."+id+".rev")).replace("{d}", T("g."+id+".date"));
+  $("modalCrisis").hidden = !g.crisis;
+  $("modalToc").innerHTML = T("g."+id+".toc").map(c=>`<li>${c}</li>`).join("");
+  $("modalPrice").textContent = fmt(PRICES[LANG][id]);
+  $("modalMeta").textContent = T("modal.meta").replace("{p}", g.pages).replace("{m}", g.mins);
+  const pv = (I18N[LANG] && I18N[LANG]["g."+id+".preview"]) || I18N.en["g."+id+".preview"];
+  const hasPv = Array.isArray(pv) && pv.length > 0;
+  $("modalPreview").hidden = !hasPv;
+  $("modalActions").hidden = hasPv;
+  if(hasPv){
+    $("modalPreviewBody").innerHTML = pv.map(p=>`<p>${p}</p>`).join("");
+    $("modalUnlock").textContent = T("preview.btn").replace("{price}", fmt(PRICES[LANG][id]));
+  }
+}
+let pushedGuide = false;
+function pushGuideUrl(id){
+  try{ const u = new URL(location); u.searchParams.set("guide", id);
+       history.pushState({guide:id}, "", u); pushedGuide = true; }catch(e){}
+}
+function clearGuideUrl(){
+  try{
+    if(pushedGuide){ pushedGuide = false; history.back(); return; }
+    const u = new URL(location); u.searchParams.delete("guide");
+    history.replaceState(history.state, "", u);
+  }catch(e){}
+}
+function openModal(id, srcEl, skipUrl){
+  if(!GUIDES[id]) return;
+  modalId = id; lastFocus = document.activeElement;
+  const doOpen = ()=>{
+    fillModal(id);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+    modal.removeAttribute("inert");
+  };
+  if(document.startViewTransition && !REDUCE && srcEl && srcEl.offsetParent){
+    srcEl.style.viewTransitionName = "cover-morph";
+    const t = document.startViewTransition(()=>{
+      doOpen();
+      const mc = $("modalCover").querySelector(".cover");
+      if(mc) mc.style.viewTransitionName = "cover-morph";
+    });
+    t.finished.finally(()=>{
+      srcEl.style.viewTransitionName = "";
+      const mc = $("modalCover").querySelector(".cover");
+      if(mc) mc.style.viewTransitionName = "";
+    });
+  } else doOpen();
+  if(!skipUrl) pushGuideUrl(id);
+  bgInert(true);
+  $("modalClose").focus();
+}
+function closeModal(fromPop){
+  if(!modal.classList.contains("open")) return;
+  const id = modalId;
+  const doClose = ()=>{
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+    modal.setAttribute("inert","");
+  };
+  const src = id ? document.querySelector(`.cover-wrap[data-open="${id}"] .cover`) : null;
+  if(document.startViewTransition && !REDUCE && src && src.offsetParent){
+    const mc = $("modalCover").querySelector(".cover");
+    if(mc) mc.style.viewTransitionName = "cover-morph";
+    const t = document.startViewTransition(()=>{
+      doClose();
+      src.style.viewTransitionName = "cover-morph";
+    });
+    t.finished.finally(()=>{ src.style.viewTransitionName = ""; });
+  } else doClose();
+  modalId = null;
+  bgInert(false);
+  if(!fromPop) clearGuideUrl();
+  if(lastFocus) lastFocus.focus();
+}
+addEventListener("popstate", e=>{
+  const g = e.state && e.state.guide;
+  if(g && GUIDES[g]){
+    pushedGuide = true;
+    if(modalId !== g) openModal(g, document.querySelector(`.cover-wrap[data-open="${g}"] .cover`), true);
+  } else if(modalId){
+    pushedGuide = false;
+    closeModal(true);
+  }
+});
+document.querySelectorAll(".cover-wrap").forEach(b=>b.addEventListener("click", ()=>openModal(b.dataset.open, b.querySelector(".cover"))));
+$("modalClose").addEventListener("click", closeModal);
+modal.addEventListener("click", e=>{ if(!modalCard.contains(e.target)) closeModal(); });
+$("modalAdd").addEventListener("click", ()=>{ if(modalId) addToCart(modalId); });
+$("modalSample").addEventListener("click", ()=>showToast(T("toast.sample")));
+$("modalUnlock").addEventListener("click", ()=>{ if(modalId) addToCart(modalId); });
+
+/* ---------- Bundle ---------- */
+$("bundleAdd").addEventListener("click", ()=>addToCart("bundle"));
+
+
+/* ---------- Guide finder ---------- */
+const FINDER = [
+  {k:"q1", opts:[
+    {k:"q1a", w:{stroke:3, diabetes:3, bp:2}},
+    {k:"q1b", w:{habit:3, sleep:1}},
+    {k:"q1c", w:{anxiety:3, sleep:2}},
+    {k:"q1d", w:{plate:3, fitness:3}}]},
+  {k:"q2", opts:[
+    {k:"q2a", w:{stroke:2, diabetes:2, bp:2, anxiety:1}},
+    {k:"q2b", w:{habit:2, sleep:2, fitness:2, plate:1}},
+    {k:"q2c", w:{diabetes:1, habit:1, fitness:1, student:1, plate:2}}]},
+  {k:"q3", opts:[
+    {k:"q3a", w:{stroke:2, diabetes:2, bp:2}},
+    {k:"q3b", w:{student:3, sleep:1, anxiety:1}},
+    {k:"q3c", w:{sleep:1, habit:1, plate:1, fitness:1}},
+    {k:"q3d", w:{stroke:2, diabetes:1, anxiety:1}}]}
+];
+const finderModal = $("finderModal");
+let fStep = 0, fAnswers = [], fOpen = false, fLastFocus = null;
+finderModal.setAttribute("inert","");
+
+function finderScores(){
+  const s = {};
+  fAnswers.slice(0, FINDER.length).forEach((ai, qi)=>{
+    const o = FINDER[qi] && FINDER[qi].opts[ai];
+    if(!o) return;
+    for(const [id,pts] of Object.entries(o.w)) s[id] = (s[id]||0) + pts;
+  });
+  return s;
+}
+function renderFinder(){
+  const box = $("finderContent");
+  const back = fStep > 0 ? `<button class="fback" id="fBack">← ${T("finder.back")}</button>` : "";
+  if(fStep < FINDER.length){
+    const q = FINDER[fStep];
+    box.innerHTML = `${back}
+      <p class="fstep">${T("finder.stepOf").replace("{n}", fStep+1)}</p>
+      <p class="fq">${T("finder."+q.k)}</p>
+      ${q.opts.map((o,i)=>`<button class="fopt" data-i="${i}">${T("finder."+o.k)}</button>`).join("")}`;
+    box.querySelectorAll(".fopt").forEach(btn=>btn.addEventListener("click", ()=>{
+      fAnswers[fStep] = +btn.dataset.i;
+      fAnswers.length = fStep + 1;
+      fStep++;
+      vt(renderFinder);
+    }));
+    const fb = $("fBack");
+    if(fb) fb.addEventListener("click", ()=>{ fStep = Math.max(0, fStep - 1); vt(renderFinder); });
+  } else {
+    const scores = finderScores();
+    const top = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0];
+    const id = top ? top[0] : "habit";
+    const g = GUIDES[id];
+    box.innerHTML = `${back}
+      <p class="fstep">${T("finder.match")}</p>
+      <div class="fresult">
+        <div class="fresult-cover">
+          <div class="cover" style="--cover-bg:${g.bg};--cover-fold:${g.fold}">
+            <span class="cover-topic">${T("g."+id+".cat")}</span>
+            <span class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon]}</svg></span>
+            <span class="cover-title">${T("g."+id+".t")}</span>
+          </div>
+        </div>
+        <div class="fresult-info">
+          <h3>${T("g."+id+".t")}</h3>
+          <p>${T("g."+id+".blurb")}</p>
+          <div class="fresult-actions">
+            <span class="price">${fmt(PRICES[LANG][id])}</span>
+            <button class="add-btn" id="fAdd">${T("act.add")}</button>
+            <button class="sample-btn" id="fView">${T("finder.view")}</button>
+          </div>
+          <div class="flinks">
+            <button id="fRestart">${T("finder.restart")}</button>
+            <button id="fAll">${T("finder.all")}</button>
+          </div>
+          <p class="fbundle">${T("finder.bundleLine").replace("{price}", fmt(PRICES[LANG].bundle))}
+            <button id="fBundle">${T("finder.addBundle")}</button></p>
+        </div>
+      </div>`;
+    $("fAdd").addEventListener("click", ()=>addToCart(id));
+    $("fView").addEventListener("click", ()=>{
+      closeFinder();
+      openModal(id, document.querySelector(`.cover-wrap[data-open="${id}"] .cover`));
+    });
+    $("fRestart").addEventListener("click", ()=>{ fStep = 0; fAnswers = []; vt(renderFinder); });
+    const fb2 = $("fBack");
+    if(fb2) fb2.addEventListener("click", ()=>{ fStep = Math.max(0, fStep - 1); vt(renderFinder); });
+    $("fAll").addEventListener("click", ()=>{
+      closeFinder();
+      document.getElementById("library").scrollIntoView({behavior: REDUCE ? "auto" : "smooth"});
+    });
+    $("fBundle").addEventListener("click", ()=>addToCart("bundle"));
+  }
+}
+function openFinder(){
+  fStep = 0; fAnswers = []; fOpen = true; fLastFocus = document.activeElement;
+  renderFinder();
+  finderModal.classList.add("open");
+  finderModal.setAttribute("aria-hidden","false");
+  finderModal.removeAttribute("inert");
+  bgInert(true);
+  $("finderClose").focus();
+}
+function closeFinder(){
+  if(!fOpen) return;
+  fOpen = false;
+  finderModal.classList.remove("open");
+  finderModal.setAttribute("aria-hidden","true");
+  finderModal.setAttribute("inert","");
+  bgInert(false);
+  if(fLastFocus) fLastFocus.focus();
+}
+$("finderOpen").addEventListener("click", openFinder);
+$("finderOpen2").addEventListener("click", openFinder);
+$("finderClose").addEventListener("click", closeFinder);
+finderModal.addEventListener("click", e=>{ if(!finderModal.querySelector(".modal-card").contains(e.target)) closeFinder(); });
+
+
+/* ---------- Theme (dark mode) ---------- */
+const themeToggle = $("themeToggle");
+function isDark(){ return document.documentElement.getAttribute("data-theme") === "dark"; }
+function applyThemeUI(){
+  const dark = isDark();
+  themeToggle.setAttribute("aria-checked", dark);
+  themeToggle.setAttribute("aria-label", T(dark ? "a11y.themeLight" : "a11y.themeDark"));
+  const mc = document.querySelector('meta[name="theme-color"]');
+  if(mc) mc.setAttribute("content", dark ? "#101623" : "#FAF9F6");
+}
+function setTheme(mode, animate){
+  const apply = ()=>{
+    if(mode === "dark") document.documentElement.setAttribute("data-theme","dark");
+    else document.documentElement.removeAttribute("data-theme");
+    applyThemeUI();
+  };
+  if(document.startViewTransition && !REDUCE && animate){
+    const r = themeToggle.getBoundingClientRect();
+    document.documentElement.style.setProperty("--theme-x", (r.left + r.width/2) + "px");
+    document.documentElement.style.setProperty("--theme-y", (r.top + r.height/2) + "px");
+    document.documentElement.classList.add("theme-wipe");
+    const t = document.startViewTransition(apply);
+    t.finished.finally(()=>document.documentElement.classList.remove("theme-wipe"));
+  } else apply();
+  try{
+    const u = new URL(location);
+    u.searchParams.set("theme", mode);
+    history.replaceState(history.state, "", u);
+  }catch(e){}
+}
+themeToggle.addEventListener("click", ()=>setTheme(isDark() ? "light" : "dark", true));
+applyThemeUI();
+
+/* ---------- Language switching ---------- */
+const langSwitch = $("langSwitch"), langBtn = $("langBtn"), langMenu = $("langMenu");
+function applyI18n(){
+  document.documentElement.lang = LANG === "nb" ? "nb" : "en";
+  document.title = T("meta.title");
+  const md = document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content", T("meta.desc"));
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v = T(el.dataset.i18n);
+    if(typeof v === "string") el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>el.setAttribute("aria-label", T(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.setAttribute("placeholder", T(el.dataset.i18nPh)));
+  document.querySelectorAll("[data-price]").forEach(el=>{ el.textContent = fmt(PRICES[LANG][el.dataset.price]); });
+  document.querySelectorAll(".cover-wrap").forEach(b=>{
+    b.setAttribute("aria-label", T("a11y.details") + ": " + T("g."+b.dataset.open+".t"));
+  });
+  $("langCode").textContent = LANG === "nb" ? "NO" : "EN";
+  $("langFlag").innerHTML = FLAGS[LANG];
+  langMenu.querySelectorAll(".lang-opt").forEach(o=>o.setAttribute("aria-selected", o.dataset.lang === LANG));
+  renderCart();
+  if(modalId) fillModal(modalId);
+  if(fOpen) renderFinder();
+  applyThemeUI();
+}
+function setLang(l){
+  if(l !== "en" && l !== "nb") return;
+  LANG = l;
+  vt(applyI18n);
+  try{
+    const u = new URL(location);
+    u.searchParams.set("lang", l);
+    history.replaceState(null, "", u);
+  }catch(e){}
+}
+function closeLang(){ langSwitch.classList.remove("open"); langBtn.setAttribute("aria-expanded","false"); }
+langBtn.addEventListener("click", e=>{
+  e.stopPropagation();
+  const open = langSwitch.classList.toggle("open");
+  langBtn.setAttribute("aria-expanded", open);
+});
+langMenu.querySelectorAll(".lang-opt").forEach(opt=>{
+  opt.addEventListener("click", ()=>{ setLang(opt.dataset.lang); closeLang(); langBtn.focus(); });
+});
+document.addEventListener("click", e=>{ if(!langSwitch.contains(e.target)) closeLang(); });
+langBtn.addEventListener("keydown", e=>{
+  if(e.key === "ArrowDown"){
+    e.preventDefault();
+    langSwitch.classList.add("open");
+    langBtn.setAttribute("aria-expanded","true");
+    const first = langMenu.querySelector(".lang-opt");
+    if(first) first.focus();
+  }
+});
+langMenu.addEventListener("keydown", e=>{
+  const opts = [...langMenu.querySelectorAll(".lang-opt")];
+  const i = opts.indexOf(document.activeElement);
+  if(e.key === "ArrowDown"){ e.preventDefault(); opts[(i+1) % opts.length].focus(); }
+  else if(e.key === "ArrowUp"){ e.preventDefault(); opts[(i-1+opts.length) % opts.length].focus(); }
+  else if(e.key === "Home"){ e.preventDefault(); opts[0].focus(); }
+  else if(e.key === "End"){ e.preventDefault(); opts[opts.length-1].focus(); }
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeCart(); closeModal(); closeFinder(); closeLang(); } });
+
+applyI18n();
+
+/* ---------- Deep link: ?guide=... opens the guide ---------- */
+(function(){
+  try{
+    const g = new URLSearchParams(location.search).get("guide");
+    if(g && GUIDES[g]) openModal(g, null, true);
+  }catch(e){}
+})();
+
+/* ---------- Reveal on scroll ---------- */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealEls = document.querySelectorAll(".reveal");
+if(reduceMotion || !("IntersectionObserver" in window)){
+  revealEls.forEach(el=>el.classList.add("in"));
+}else{
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        el.style.transitionDelay = (el.dataset.delay || 0) + "ms";
+        el.classList.add("in");
+        io.unobserve(el);
+      }
+    });
+  },{threshold:.14, rootMargin:"0px 0px -40px 0px"});
+  revealEls.forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
